@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-02 我打算管到哪一年 · 家庭博弈学丛书</title>
+<style>
+  :root{
+    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#9A9A90;
+    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F;
+    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
+    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
+    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
+       padding:22px 14px 36px;font-size:15px}
+  .card{background:var(--paper);max-width:640px;margin:0 auto;padding:26px 22px 18px;
+        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+
+  .tear{border-top:1px dashed #C9C6BC;margin-bottom:18px}
+
+  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
+
+  h1{font-family:var(--hei);font-size:clamp(24px,6.2vw,32px);line-height:1.32;
+     margin-top:10px;font-weight:700;letter-spacing:.01em}
+  .sub{font-family:var(--hei);font-size:14.5px;color:#4A4C4E;margin-top:8px;line-height:1.65}
+  .sub b{color:var(--red)}
+
+  .sec{margin-top:26px}
+  .qn{font-family:var(--hei);font-size:12px;color:var(--brown);letter-spacing:.1em}
+  .qt{font-size:17px;font-weight:700;margin-top:5px;line-height:1.5}
+  .qh{font-family:var(--hei);font-size:13px;color:var(--grey);margin-top:5px;line-height:1.65}
+
+  .yearline{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
+  .yearbox{width:110px;height:32px;border-bottom:1.5px solid var(--ink)}
+  .unit{font-family:var(--hei);font-size:14px;padding-bottom:3px}
+
+  .chk{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;
+       font-family:var(--hei);font-size:14.5px}
+
+  .lines{margin-top:10px}
+  .lines div{height:44px;border-bottom:1px solid #C9C6BC}
+
+  .note{margin-top:26px;background:#F4F3EE;border-left:4px solid var(--brown);padding:16px 16px 16px 14px}
+  .note .h{font-family:var(--hei);font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+  .note ul{list-style:none}
+  .note li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14.5px;line-height:1.7}
+  .note li::before{content:"—";position:absolute;left:0;color:var(--grey2)}
+  .note b{color:var(--brown)}
+
+  .rule{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:12px}
+  .rule .rt{font-family:var(--hei);font-size:13px;font-weight:700;letter-spacing:.04em}
+  .rule .rb{font-family:var(--hei);font-size:13.5px;line-height:1.8;margin-top:8px;color:var(--ink2)}
+  .rule .rb b{color:var(--red)}
+
+  .foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:12px;
+        border-top:1px solid var(--line2);font-family:var(--hei);font-size:11px;color:var(--grey2)}
+  nav{max-width:640px;margin:14px auto 0;display:flex;justify-content:space-between;
+      font-family:var(--hei);font-size:12.5px}
+  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
+  nav a:hover{color:var(--red)}
+
+  @media (max-width:430px){
+    .chk{gap:8px 16px}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:9pt}
+    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:8mm 11mm}
+    nav{display:none}
+    @page{size:A5;margin:0}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tear"></div>
+
+  <div class="hd">
+    <div class="kicker">家庭博弈学丛书 · 工具卡 AI-02</div>
+    <div class="kicker">V1 · 2026.12</div>
+  </div>
+
+  <h1>我打算管到哪一年</h1>
+  <div class="sub">一张<b>只给自己看</b>的对账纸。不给孩子看，也不给配偶看。</div>
+
+  <section class="sec">
+    <div class="qn">① 供到哪一年</div>
+    <div class="qt">我打算供他读到哪一年</div>
+    <div class="qh">写一个年份。不要写“看他表现”——“看他表现”就是没有这一格。</div>
+    <div class="yearline"><div class="yearbox"></div><div class="unit">年</div></div>
+  </section>
+
+  <section class="sec">
+    <div class="qn">② 之后还管什么</div>
+    <div class="qt">那一年之后，我还管哪些事</div>
+    <div class="qh">把决定不管的划掉。留着不划的，就是你真正打算管到底的。</div>
+    <div class="chk">
+      <span>□ 住</span><span>□ 吃</span><span>□ 钱</span><span>□ 婚事</span><span>□ 带孙辈</span><span>□ 其他 ______</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="qn">③ 在推迟什么</div>
+    <div class="qt">我现在做的哪些事，其实是在推迟这个时点</div>
+    <div class="qh">这一行最难写。写不出来，说明还没到愿意碰的时候——那就先放着。</div>
+    <div class="lines"><div></div><div></div><div></div></div>
+  </section>
+
+  <div class="note">
+    <div class="h">写完之后，你多半会看到两件事</div>
+    <ul>
+      <li>你心里那个时点，比嘴上说的<b>晚五到十年</b>。</li>
+      <li>孩子早就按更早的时点在准备独立了。错开的那几年，就是这个家最吵的几年。</li>
+    </ul>
+  </div>
+
+  <div class="rule">
+    <div class="rt">这不是计划，是对账</div>
+    <div class="rb">两周后再看一次这一张：那个年份，你改了没有？<b>改了，说明你在动；一个字没改，说明这一格还没到你愿意碰的时候——不急，先做别的事。</b></div>
+  </div>
+
+  <div class="foot">
+    <div>AI-02 ｜ 第一册 · 第 1 章配套</div>
+    <div>只给自己看</div>
+  </div>
+</main>
+
+<nav>
+  <a href="ai-01.html">← AI-01 你今天最疼的是哪一处</a>
+  <a href="ai-03.html">AI-03 这本账，我算的是哪一笔 →</a>
+</nav>
+</body>
+</html>

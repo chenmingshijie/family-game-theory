@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-09 哪些该分，哪些该让 · 家庭博弈学丛书</title>
+<style>
+  :root{
+    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#8A8C8E;
+    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F; --blue2:#3B6FB6; --gold:#8A6A10;
+    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
+    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
+    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
+       padding:22px 14px 36px;font-size:15px}
+  .card{background:var(--paper);max-width:760px;margin:0 auto;padding:26px 22px 18px;
+        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+
+  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
+  h1{font-family:var(--hei);font-size:clamp(23px,5.6vw,31px);line-height:1.32;
+     margin-top:10px;font-weight:700}
+  .sub{font-family:var(--hei);font-size:14px;color:#4A4C4E;margin-top:8px;line-height:1.7}
+  .sub b{color:var(--blue)}
+
+  .cols{display:flex;gap:14px;margin-top:20px}
+  .col{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:14px 14px 16px}
+  .ct{font-size:17px;font-weight:700;letter-spacing:.03em}
+  .cn{font-family:var(--hei);font-size:12.5px;color:#76797C;margin-top:6px;line-height:1.6;min-height:44px}
+  .row{margin-top:16px}
+  .rl{font-family:var(--hei);font-size:12.5px;color:#5A6066;line-height:1.5}
+  .rl i{font-style:normal;color:var(--grey2)}
+  .rb{border-bottom:1px solid #C9C7BF;height:32px}
+
+  .c1{border-top:4px solid var(--blue2)}
+  .c2{border-top:4px solid #C9A227}
+  .c3{border-top:4px solid var(--red)}
+  .c1 .ct{color:var(--blue)}
+  .c2 .ct{color:var(--gold)}
+  .c3 .ct{color:#8F2E2E}
+
+  .line{margin-top:20px;background:#EEF3FD;border-radius:6px;padding:14px 16px}
+  .lt{font-size:19px;font-weight:700;line-height:1.5}
+  .ld{font-family:var(--hei);font-size:13px;color:#4A5666;margin-top:6px;line-height:1.7}
+
+  .five{margin-top:20px;border:1px dashed #B9B7AF;border-radius:8px;padding:14px 16px 16px}
+  .ft2{font-size:15.5px;font-weight:700}
+  .fn{font-family:var(--hei);font-size:12.5px;color:#76797C;margin-top:5px;line-height:1.6}
+  .fr{display:flex;gap:10px;margin-top:14px}
+  .fx{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:6px;
+      padding:12px 6px;text-align:center;background:#FAFAF7}
+  .fx .fn2{font-family:var(--hei);font-size:12px;color:#9A9C9E}
+  .fx .fw{font-size:14px;font-weight:700;margin-top:3px;line-height:1.4}
+
+  .do{margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px}
+  .dt{font-family:var(--hei);font-size:14.5px;font-weight:700}
+  .dd{font-family:var(--hei);font-size:13.5px;line-height:1.85;color:var(--ink2);margin-top:6px}
+  .dd b{color:var(--blue)}
+  .say{margin-top:12px;border:1px solid #C9C7BF;border-radius:6px;padding:12px 14px;min-height:64px}
+  .say span{font-family:var(--hei);font-size:12px;color:#9A9C9E}
+
+  .next{margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px}
+  .nt{font-family:var(--hei);font-size:14.5px;font-weight:700}
+  .nd{font-family:var(--hei);font-size:13.5px;line-height:1.95;color:var(--ink2);margin-top:8px}
+  .nd b{color:var(--blue)}
+
+  .warn{margin-top:18px;font-family:var(--hei);font-size:12.5px;color:var(--grey);line-height:1.75}
+  .warn b{color:var(--red)}
+
+  .foot{margin-top:22px;padding-top:12px;border-top:1px solid #E4E3DD;
+        font-family:var(--hei);font-size:11px;color:var(--grey2);line-height:1.7;
+        display:flex;justify-content:space-between;gap:12px}
+  nav{max-width:760px;margin:14px auto 0;display:flex;justify-content:space-between;
+      font-family:var(--hei);font-size:12.5px}
+  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
+  nav a:hover{color:var(--red)}
+
+  @media (max-width:640px){
+    .cols{flex-direction:column;gap:14px}
+    .cn{min-height:0}
+    .fr{flex-wrap:wrap;gap:8px}
+    .fx{flex:1 1 28%}
+    .foot{flex-direction:column;gap:4px}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:10pt}
+    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:11mm 16mm}
+    nav{display:none}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+<main class="card">
+
+  <div class="kicker">家庭博弈学丛书 · AI-09 分与让表</div>
+  <h1>哪些该分，哪些该让</h1>
+  <div class="sub">一次只用三分钟。只填<b>钱、时间、承诺</b>三样，写事实不写评价。<br>
+    填完你会知道一件很省力的事：<b>你们一半的架，吵的根本不是同一件事。</b></div>
+
+  <div class="cols">
+    <div class="col c1">
+      <div class="ct">该分的</div>
+      <div class="cn">不均就生怨。<br>这里要让，就是在借明天的账。</div>
+      <div class="row"><div class="rl">钱 <i>／每月给多少、谁批</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">时间 <i>／谁陪、陪多久</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">承诺 <i>／答应过什么、到哪天</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">还有一条 <i>／</i></div><div class="rb"></div></div>
+    </div>
+
+    <div class="col c2">
+      <div class="ct">该让的</div>
+      <div class="cn">让了要说出来。<br>不说出来的让，下个月就变成怨。</div>
+      <div class="row"><div class="rl">口味 <i>／吃什么、怎么吃</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">先后 <i>／谁先来、谁后到</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">面子 <i>／在外人面前怎么给</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">还有一条 <i>／</i></div><div class="rb"></div></div>
+    </div>
+
+    <div class="col c3">
+      <div class="ct">不能让的</div>
+      <div class="cn">让了会积怨。<br>这一栏越短越好，写下的必须能执行。</div>
+      <div class="row"><div class="rl">安全 <i>／自伤、离家、绝食</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">底线 <i>／骂人、动手、摔东西</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">说过的事 <i>／说过的必须算</i></div><div class="rb"></div></div>
+      <div class="row"><div class="rl">还有一条 <i>／</i></div><div class="rb"></div></div>
+    </div>
+  </div>
+
+  <div class="line">
+    <div class="lt">该分的去让，会积怨；该让的去分，会伤情。</div>
+    <div class="ld">这句话是这张表全部的用处。吵到一半的时候，先问一句：我们争的是哪一栏？——问出这一句，一半的架就不用吵了。</div>
+  </div>
+
+  <div class="five">
+    <div class="ft2">今晚他又来一次，先从这五个里挑一个</div>
+    <div class="fn">不是替他开脱，是让自己别先把他当敌人。挑完一次就够，之后还是要回去看结构卡——归因是为了不吵，不是为了不查。</div>
+    <div class="fr">
+      <div class="fx"><div class="fn2">①</div><div class="fw">没想到</div></div>
+      <div class="fx"><div class="fn2">②</div><div class="fw">不知道</div></div>
+      <div class="fx"><div class="fn2">③</div><div class="fw">失手了</div></div>
+      <div class="fx"><div class="fn2">④</div><div class="fw">只看眼前</div></div>
+      <div class="fx"><div class="fn2">⑤</div><div class="fw">对你不那么要紧</div></div>
+    </div>
+  </div>
+
+  <div class="do">
+    <div class="dt">如果最近刚闹翻过一次，今天就做这一步</div>
+    <div class="dd">做那个<b>先下气</b>的人。一句就够：不解释、不追加、不要求他也认错。<br>
+      修复只需要一个人动手，<b>不需要两个人都想通</b>。</div>
+    <div class="say"><span>今天要说的那一句（写完照说）：</span></div>
+  </div>
+
+  <div class="next">
+    <div class="nt">填完之后，只带走一条（按顺序看，命中第一条就停）</div>
+    <div class="nd">① 三栏里有一条，你和配偶说法不一样 → 先别改规矩。先对齐这一条：<b>谁去说、什么时候说</b>。<br>
+      ② “该分的”里有你事后才知道的 → 那一条就是主通道。两周内只说清它，不要先去改“怎么跟他说话”。<br>
+      ③ “不能让的”写了三条以上 → <b>砍到一条</b>。砍不下来的，不是底线，是愿望；底线越长，越一条都守不住。<br>
+      ④ 三栏都清楚了 → 从“该让的”里挑一条，今晚说出口：<b>“这个我不管了。”</b>说完要真的不管，才叫让。</div>
+  </div>
+
+  <div class="warn"><b>不要</b>拿这张表跟配偶对质、给孩子看、或在饭桌上摊开。它只有一个用途：让你自己分清哪一栏。<b>表上不写谁对谁错</b>，也不评价孩子。</div>
+
+  <div class="foot">
+    <span>宸铭视界 · 破壁小海马　2026-12　｜　家庭内部议事工具，非临床心理测评，无法律效力</span>
+    <span>AI-09 ／ 共 1 页</span>
+  </div>
+</main>
+
+<nav>
+  <a href="ai-08.html">← AI-08 说错一句话，最坏会怎样</a>
+  <a href="ai-10.html">AI-10 我家的章程 →</a>
+</nav>
+</body>
+</html>
