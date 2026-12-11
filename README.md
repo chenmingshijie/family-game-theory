@@ -7,6 +7,8 @@
 
 作者：**宸铭视界 · 破壁小海马** ｜ 版本：2026-12
 
+**English summary** ｜ Family Game Theory for Parents — 10 conversation tool cards (PDF) on what actually happens around a family table: who holds a veto, which rule survives, how far a parent should manage. Plus an open web edition. Free to download and print. No scoring, no ranking. License: CC BY-NC-SA 4.0 (non-commercial, attribution required).
+
 ---
 
 ## 从一个真问题开始
