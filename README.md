@@ -7,6 +7,13 @@
 
 作者：**宸铭视界 · 破壁小海马** ｜ 版本：2026-12
 
+> **两处都能下**
+>
+> · Gitee：https://gitee.com/chenmingshijie/family-game-theory
+> · GitHub：https://github.com/chenmingshijie/family-game-theory
+>
+> 配套：[家庭 AI 素养形成路线图](https://github.com/chenmingshijie/family-ai-literacy) ｜ [Gitee 镜像](https://gitee.com/chenmingshijie/family-ai-literacy)
+
 **English summary** ｜ Family Game Theory for Parents — 10 conversation tool cards (PDF) on what actually happens around a family table: who holds a veto, which rule survives, how far a parent should manage. Plus an open web edition. Free to download and print. No scoring, no ranking. License: CC BY-NC-SA 4.0 (non-commercial, attribution required).
 
 ---
