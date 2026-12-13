@@ -1,0 +1,63 @@
+{
+  "title": "AI时代的家庭博弈：不再较劲——一个家长的自我松绑（十张工具卡）",
+  "version": "v1.1",
+  "released": "2026-12-13",
+  "copyright_holder": "宸铭视界 · 破壁小海马",
+  "license": {
+    "spdx": "CC-BY-NC-SA-4.0",
+    "name_zh": "知识共享 署名—非商业性使用—相同方式共享 4.0 国际",
+    "legal_text_file": "LICENSE",
+    "legal_text_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+    "legal_text_url_zh": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans",
+    "deed_url_zh": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
+    "plain_language_zh": "中文授权说明.md"
+  },
+  "permissions": [
+    "复制与分发（整包或单张，线上或打印）",
+    "修改、改编、重新编排",
+    "家庭自用、家长会、班级与社区、教师教研"
+  ],
+  "conditions": [
+    "署名：宸铭视界 · 破壁小海马，并注明来源链接",
+    "非商业：不得用于直接或间接获利",
+    "相同方式共享：改编件对外发布须采用同一协议",
+    "注明是否修改"
+  ],
+  "prohibited": [
+    "付费课程、训练营、打卡返现、知识付费专栏、付费社群",
+    "作为赠品引流（买课送卡）或招生素材",
+    "打包进 App、SaaS、教辅、出版物的收费部分",
+    "在卡面或页面上挂广告、导流至付费社群",
+    "机构用于对外收费服务或招生（需另行授权）",
+    "暗示作者为他人或机构背书",
+    "将「宸铭视界」「破壁小海马」「家庭博弈学」用作机构名、课程名、产品名"
+  ],
+  "commercial_test": {
+    "rule": "判断是否商业使用，看本内容主要为谁的利益服务，而非是否直接收费。",
+    "basis": "CC BY-NC-SA 4.0 第 1(i) 条：not primarily intended for or directed towards commercial advantage or monetary compensation",
+    "example": "不收费、但用于为收费产品导流的页面，仍属商业使用。"
+  },
+  "enforcement": {
+    "rule": "违反任一条件，授权自动终止。",
+    "basis": "CC BY-NC-SA 4.0 第 6(a) 条",
+    "cure_period_days": 0,
+    "note": "公众许可不设整改期；付费商业授权设 30 日整改期，见 COMMERCIAL-LICENSE.md。"
+  },
+  "commercial_license": {
+    "available": true,
+    "separate_terms_file": "COMMERCIAL-LICENSE.md",
+    "sa_waiver": true,
+    "sa_waiver_text": "商业授权由版权人另行给出，不受本协议「相同方式共享（SA）」约束：付费取得授权后可做定制，并保留改编成果不公开。该豁免仅对已取得书面授权的一方生效，不改变本内容对公众的开放状态。",
+    "nc_waiver": true,
+    "contact": {
+      "channel": "微信公众号「宸铭视界」（微信号 chenmingshijie）后台留言",
+      "required_info": ["谁用", "用在哪", "多少人", "收不收费", "用多久"]
+    }
+  },
+  "disclaimer": {
+    "zh": "本内容为家庭教育结构自查工具，不是临床心理测评，不具诊断效力，无法律效力。涉及未成年人心理危机、成瘾、家暴、监护争议的，请交由专业人士与法定机构处置。",
+    "scope": ["十张工具卡", "书稿试读", "站点文案", "讲座材料"]
+  },
+  "attribution_template_zh": "本页内容来自《AI时代的家庭博弈》（作者：宸铭视界 · 破壁小海马），依 CC BY-NC-SA 4.0 许可使用，已作修改（说明改了什么）。原文：https://github.com/chenmingshijie/family-game-theory",
+  "machine_readable_generated": "2026-12-13"
+}

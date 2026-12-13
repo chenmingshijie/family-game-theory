@@ -104,9 +104,21 @@ docs/          在线站点（GitHub Pages）：首页 / 十张纸 / 怎么开�
 - 文字、卡片、PDF、站点：**CC BY-NC-SA 4.0**。法律文本见 [LICENSE](LICENSE)（官方全文），中文说明见 [中文授权说明.md](中文授权说明.md)。
 - 可自由打印、转发、在家长会与课堂上使用；**必须保留署名「宸铭视界 · 破壁小海马」**，须非商业、同样方式共享。
 - 口径：**个人作品，非商业授权；机构使用另行授权。**
+- 商业授权由作者另行给出，**不受本协议 SA（相同方式共享）约束**：付费取得授权后，可做定制并保留自己的改编不公开。见 [商业授权条款](COMMERCIAL-LICENSE.md)。
+- 违反署名 / 非商业 / 相同方式共享任一条，依 CC BY-NC-SA 4.0 第 6(a) 条，**授权自动终止**。
 - 七条底线（不卖课包、不承诺效果、不给孩子打分……）见 [我们不做的事](https://chenmingshijie.github.io/family-game-theory/docs/notice.html)。
 - GitHub 的许可识别库只有 13 种（Creative Commons 仅 CC0-1.0），本仓页头显示为 **Other**，不是“没授权”——以 [LICENSE](LICENSE) 全文为准。
 - 卖课、收费训练营、机构招生引流、打包进付费产品、学校或机构用于对外收费服务：属商业使用，需另行书面授权（公众号「宸铭视界」（微信号 chenmingshijie）后台留言，或本仓开 Issue）。
+
+授权相关的文件与用途：
+
+| 文件 | 用途 |
+| --- | --- |
+| [LICENSE](LICENSE) | CC BY-NC-SA 4.0 官方 legalcode 英文全文，**法律文本以此为准** |
+| [中文授权说明.md](中文授权说明.md) | 中文摘要、边界、SA 豁免与违约条款 |
+| [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) | 商业授权条款草案（议价模板，未签署不生效） |
+| [授权_机器可读.json](授权_机器可读.json) | 结构化授权，给程序或 AI 直接读 |
+| [CITATION.cff](CITATION.cff) | 引用格式（GitHub 会显示「Cite this repository」） |
 
 ## 关于署名
 

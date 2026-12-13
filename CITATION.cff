@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "如果要引用这套工具卡，请使用下面的格式。"
+title: "AI时代的家庭博弈：不再较劲——一个家长的自我松绑（十张工具卡）"
+abstract: >-
+  家庭博弈学丛书第一册配套的十张 A4 工具卡与开源站点。不评价孩子，只帮家长看清家里的结构：
+  谁在给、有没有筹码、能扛多大、自己守不守（AI-04 四问一图）；再看这个家属于哪一种形状
+  （AI-05 五型判定表）。全部内容免费下载、免费打印。
+type: book
+authors:
+  - name: "宸铭视界 · 破壁小海马"
+version: "v1.1"
+date-released: "2026-12-13"
+license: CC-BY-NC-SA-4.0
+url: "https://chenmingshijie.github.io/family-game-theory/"
+repository-code: "https://github.com/chenmingshijie/family-game-theory"
+keywords:
+  - 家庭教育
+  - 亲子沟通
+  - 家庭结构
+  - 工具卡
+  - family game theory
