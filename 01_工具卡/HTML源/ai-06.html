@@ -4,136 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-06 这条约定，作不作数 · 家庭博弈学丛书</title>
-<style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#9A9A90;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:640px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .tear{border-top:1px dashed #C9C6BC;margin-bottom:18px}
-
-  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
-
-  h1{font-family:var(--hei);font-size:clamp(23px,5.9vw,31px);line-height:1.32;
-     margin-top:10px;font-weight:700;letter-spacing:.01em}
-  .sub{font-family:var(--hei);font-size:14.5px;color:#4A4C4E;margin-top:8px;line-height:1.65}
-  .sub b{color:var(--red)}
-
-  .sec{margin-top:26px}
-  .qn{font-family:var(--hei);font-size:12px;color:var(--brown);letter-spacing:.1em}
-  .qt{font-size:17px;font-weight:700;margin-top:5px;line-height:1.5}
-  .qh{font-family:var(--hei);font-size:13px;color:var(--grey);margin-top:5px;line-height:1.65}
-
-  .chk{margin-top:12px;display:flex;flex-direction:column;gap:10px;font-family:var(--hei);font-size:14.5px}
-  .chk .row{display:flex;gap:9px;align-items:flex-start;line-height:1.7}
-  .chk .row .b{color:var(--brown);font-weight:700;flex:0 0 auto}
-  .chk.wrap{flex-direction:row;flex-wrap:wrap;gap:10px 24px}
-  .chk.wrap .row{flex:0 1 auto}
-
-  .lines{margin-top:10px}
-  .lines div{height:44px;border-bottom:1px solid #C9C6BC}
-
-  .note{margin-top:26px;background:#F4F3EE;border-left:4px solid var(--brown);padding:16px 16px 16px 14px}
-  .note .h{font-family:var(--hei);font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:8px}
-  .note ul{list-style:none}
-  .note li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14.5px;line-height:1.7}
-  .note li::before{content:"—";position:absolute;left:0;color:var(--grey2)}
-  .note b{color:var(--brown)}
-
-  .rule{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:12px}
-  .rule .rt{font-family:var(--hei);font-size:13px;font-weight:700;letter-spacing:.04em}
-  .rule .rb{font-family:var(--hei);font-size:13.5px;line-height:1.8;margin-top:8px;color:var(--ink2)}
-  .rule .rb b{color:var(--red)}
-
-  .foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:12px;
-        border-top:1px solid var(--line2);font-family:var(--hei);font-size:11px;color:var(--grey2)}
-  nav{max-width:640px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media print{
-    body{background:#fff;padding:0;font-size:9pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:8mm 11mm}
-    nav{display:none}
-    @page{size:A5;margin:0}
-  }
-</style>
+<link rel="stylesheet" href="_card.css">
 </head>
 <body>
-<main class="card">
-  <div class="tear"></div>
+<div class="sheet">
 
-  <div class="hd">
-    <div class="kicker">家庭博弈学丛书 · 工具卡 AI-06</div>
-    <div class="kicker">V1 · 2026.12</div>
+  <div class="eyebrow">
+    <div>家庭博弈学丛书 01　《AI时代的家庭博弈》　附录一 · 工具卡</div>
+    <div><b>AI-06</b></div>
   </div>
 
-  <h1>这条约定，作不作数</h1>
-  <div class="sub">不要新写，就把<b>现在正在用的那一条</b>抄下来，过一遍四关。十分钟。</div>
-
-  <section class="sec">
-    <div class="qn">① 一字不改抄下来</div>
-    <div class="qt">家里现在正在用的那条约定，原话是怎么说的</div>
-    <div class="qh">别写“要自觉”“少玩手机”。写得出时间、数额、动作，才算写下来了。</div>
-    <div class="lines"><div></div><div></div></div>
-  </section>
-
-  <section class="sec">
-    <div class="qn">② 四关，缺一条就活不过三个月</div>
-    <div class="qt">这一条，四关通了几关</div>
-    <div class="chk">
-      <div class="row"><span class="b">□</span><span>能执行：谁来做、几点做、做到什么算做到了</span></div>
-      <div class="row"><span class="b">□</span><span>有结算：做不到会怎样，而且这个“怎样”真的会发生</span></div>
-      <div class="row"><span class="b">□</span><span>双方都认：他点过头，不是被通知</span></div>
-      <div class="row"><span class="b">□</span><span>违约怎么办：谁判断、改不改、改几次、改了还算不算</span></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="qn">③ 上一次没做到，是怎么收场的</div>
-    <div class="qt">第一次违约的处理方式，决定了它是不是规矩</div>
-    <div class="qh">回想最近一次，如实填，别填“应该”。</div>
-    <div class="chk wrap">
-      <div class="row"><span class="b">□</span><span>当规矩处理了，说清怎么补</span></div>
-      <div class="row"><span class="b">□</span><span>说了两句，然后算了</span></div>
-      <div class="row"><span class="b">□</span><span>还没发生过</span></div>
-    </div>
-  </section>
-
-  <div class="note">
-    <div class="h">四关填完，只看一格</div>
-    <ul>
-      <li>四关全勾：这条能活，能撑得久。</li>
-      <li>缺<b>第四关</b>：它一定会变成“说说而已”——第一次违约，没人接得住。</li>
-      <li>缺<b>第二关</b>：这不是约定，是愿望。</li>
-    </ul>
+  <div class="head">
+    <div class="cardno">四 关 卡</div>
+    <h1>这条约定，作不作数</h1>
+    <div class="sub">不要新写　·　把现在正在用的那一条抄下来，过四关　·　十分钟</div>
+    <div class="lead">四关通几关，决定这条规矩<em>活不活得过三个月</em>。</div>
   </div>
 
-  <div class="rule">
-    <div class="rt">一句话带走</div>
-    <div class="rb">写下来的东西，谁都可以指着它说话，<b>不用指着人</b>。指着人，人就要防御；指着纸，纸不会还嘴。</div>
+  <div class="sec">
+    <div class="sech"><span class="n">第 一 步</span><span class="t">一字不改，抄下来</span><span class="r">写得出时间、数额、动作，才算写下来了</span></div>
+    <div class="wlines"><div class="wline"></div><div class="wline"></div></div>
+    <div class="shint">别写“要自觉”“少玩手机”。那不是约定，那是希望。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">第 二 步</span><span class="t">四关，缺一关就活不过三个月</span><span class="r">每行只勾一个，别全都勾“做到了”</span></div>
+    <table>
+      <tr><th style="width:36%">这一关问的是</th><th style="width:23%">做到了</th><th style="width:20%">没做到</th><th>说不清</th></tr>
+      <tr><td class="b">① 能执行：谁做、几点做、做到什么算做到</td><td>□ 做到了</td><td>□ 没做到</td><td>□ 说不清</td></tr>
+      <tr><td class="b">② 有结算：做不到会怎样，而且这个“怎样”真会发生</td><td>□ 做到了</td><td>□ 没做到</td><td>□ 说不清</td></tr>
+      <tr><td class="b">③ 双方都认：他点过头，不是被通知</td><td>□ 做到了</td><td>□ 没做到</td><td>□ 说不清</td></tr>
+      <tr><td class="b">④ 违约怎么办：谁判断、改不改、改几次、改了还算不算</td><td>□ 做到了</td><td>□ 没做到</td><td>□ 说不清</td></tr>
+    </table>
+    <div class="shint">数一下：勾“做到了”的有 ＿＿ 关；“说不清”的，一律按“没做到”算。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">第 三 步</span><span class="t">上一次没做到，是怎么收场的</span><span class="r">回想最近一次，如实填，别填“应该”</span></div>
+    <div class="g4" style="margin-top:1.4mm">
+      <div class="box" style="margin-top:0"><div class="bb" style="margin-top:0">□ 当规矩处理了，说清了怎么补</div></div>
+      <div class="box" style="margin-top:0"><div class="bb" style="margin-top:0">□ 说了两句，然后算了</div></div>
+      <div class="box" style="margin-top:0"><div class="bb" style="margin-top:0">□ 当场吵起来，最后谁也没提</div></div>
+      <div class="box" style="margin-top:0"><div class="bb" style="margin-top:0">□ 还没发生过</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">判 定</span><span class="t">缺哪一关，会变成什么</span></div>
+    <table>
+      <tr><th style="width:22%">你的结果</th><th style="width:40%">它实际是什么</th><th>先补哪一关</th></tr>
+      <tr><td class="b">四关全通</td><td>这条能活，撑得住</td><td>不用改。三个月后再看一次。</td></tr>
+      <tr><td class="b">缺第 ④ 关</td><td>它一定会变成“说说而已”</td><td>先定：谁判断、改几次、改完还算不算。</td></tr>
+      <tr><td class="b">缺第 ② 关</td><td>这不是约定，是愿望</td><td>先定结算：做不到的那件事，必须真的发生。</td></tr>
+      <tr><td class="b">缺第 ① 或 ③ 关</td><td>它从来没真正开始过</td><td>先改一句话，让他点头，再谈别的。</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">只 补 一 处</span><span class="t">这周只改这一句</span></div>
+    <div class="wline"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">对 照</span><span class="t">同一件事，三种写法，活的时间差三个月</span></div>
+    <table>
+      <tr><th style="width:14%">写法</th><th style="width:56%">以“晚上手机”为例</th><th>能活多久</th></tr>
+      <tr><td class="b">愿望</td><td>“你要自觉一点，别老玩手机。”</td><td>三天</td></tr>
+      <tr><td class="b">约定</td><td>“每天二十一点半，手机放客厅充电。”</td><td>三个月——缺结算，第二次就破了</td></tr>
+      <tr><td class="b">能活的约定</td><td>“二十一点半手机放客厅；第一次没放，第二天手机不带到学校；时间可以改，一周只能改一次。”</td><td>一直——后两格都在里面</td></tr>
+    </table>
+    <div class="shint">差别不在字数，在后两格：谁判断、改几次。写全了，它才是规矩；写不全，它就是愿望。</div>
+  </div>
+
+  <div class="kick">
+    <p>写下来的东西，谁都可以指着它说话，不用指着人。</p>
+    <div class="why">指着人，人就要防御；指着纸，纸不会还嘴。规矩的第一用处不是管他，是让你不必每次都当那个坏人。</div>
   </div>
 
   <div class="foot">
-    <div>AI-06 ｜ 第一册 · 第 4 章配套</div>
-    <div>十分钟，一条就够</div>
+    <div>宸铭视界 · 破壁小海马　著　｜　与《体系底册（内参版）》T12、T13 同源<br>本卡为家庭内部自查工具，不是临床心理测评，无法律效力</div>
+    <div class="r">CC BY-NC-SA 4.0<br>可自行打印，请勿改名删源</div>
   </div>
-</main>
 
-<nav>
-  <a href="ai-05.html">← AI-05 五型判定表</a>
-  <a href="ai-07.html">AI-07 方法失灵，卡在哪一格 →</a>
-</nav>
+</div>
 </body>
 </html>

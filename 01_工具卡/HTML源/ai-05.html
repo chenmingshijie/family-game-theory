@@ -1,233 +1,100 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-05 五型判定表 · 家庭博弈学丛书</title>
-<style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#8A8E92;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:800px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
-  h1{font-family:var(--hei);font-size:clamp(24px,5.8vw,33px);line-height:1.32;
-     margin-top:10px;font-weight:700;letter-spacing:.02em}
-  .sub{font-family:var(--hei);font-size:14px;color:#4A4C4E;margin-top:8px;line-height:1.7}
-  .sub b{color:var(--ink)}
-
-  .banner{margin-top:16px;background:#FBEDEE;border-left:4px solid #D98B8B;padding:12px 14px;
-          font-family:var(--hei);font-size:13.5px;line-height:1.75}
-  .banner b{color:var(--red)}
-
-  .flow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-  .step{width:calc(50% - 6px);border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px}
-  .sn{font-family:var(--hei);font-size:11.5px;color:var(--brown);letter-spacing:.08em}
-  .sq{font-size:15.5px;font-weight:700;margin-top:6px;line-height:1.5}
-  .sa{font-family:var(--hei);font-size:13px;line-height:1.7;color:#3A3C3E;margin-top:6px}
-  .sa b{color:var(--red)}
-  .sa i{font-style:normal;color:var(--blue);font-weight:700}
-
-  .caption{font-family:var(--hei);font-size:13px;font-weight:700;letter-spacing:.05em;margin-top:26px}
-
-  table{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
-  th{background:#F2F1EC;font-family:var(--hei);font-size:12px;font-weight:700;text-align:left;
-     padding:9px 10px;border:1px solid var(--line);letter-spacing:.03em}
-  td{font-size:13.5px;line-height:1.6;padding:10px;border:1px solid var(--line);vertical-align:top}
-  td.ty{font-weight:700;font-size:15px}
-  td.ty span{display:block;font-family:var(--hei);font-weight:400;font-size:11px;color:var(--brown);
-             letter-spacing:.05em;margin-top:2px}
-  td.sig{color:#3A3C3E}
-  td.sig b{color:var(--ink)}
-  td.do{color:var(--blue)}
-  td.no{color:var(--red)}
-
-  .w{margin-top:12px;background:#F4F3EE;border-radius:4px;padding:11px 14px;
-     font-family:var(--hei);font-size:13px;line-height:1.7}
-  .w b{color:var(--brown)}
-
-  .judge{margin-top:26px}
-  .jt{font-family:var(--hei);font-size:15px;font-weight:700;letter-spacing:.04em}
-
-  .rec{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:13px 16px}
-  .rec .rt2{font-family:var(--hei);font-size:14.5px;font-weight:700}
-  .rec .rb2{font-family:var(--hei);font-size:13.5px;line-height:2.05;color:var(--ink2);margin-top:6px}
-  .blank{display:inline-block;min-width:90px;border-bottom:1px solid #B9B7AF;height:20px;
-         margin:0 4px;vertical-align:-4px}
-
-  .rules{margin-top:22px;border-top:1.5px solid var(--ink);padding-top:12px;
-         display:flex;gap:18px}
-  .rules > div{flex:1 1 0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
-  .rules b{color:var(--ink)}
-  .rn{display:block;font-family:var(--hei);font-size:11.5px;color:var(--brown);
-      letter-spacing:.06em;margin-bottom:4px}
-
-  .foot{margin-top:22px;padding-top:12px;border-top:1px solid #E4E3DD;
-        font-family:var(--hei);font-size:11px;color:var(--grey2);line-height:1.7;
-        display:flex;justify-content:space-between;gap:12px}
-  nav{max-width:800px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media (max-width:660px){
-    .step{width:100%}
-    .rules{flex-direction:column;gap:14px}
-    .foot{flex-direction:column;gap:4px}
-    table.r{display:block}
-    table.r colgroup,table.r thead{display:none}
-    table.r tbody,table.r tr,table.r td{display:block}
-    table.r tr{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;
-               padding:4px 14px 10px;background:#FFFEFB}
-    table.r td{border:none;padding:8px 0;border-bottom:1px dashed var(--line2);font-size:14px}
-    table.r td:last-child{border-bottom:none}
-    table.r td::before{content:attr(data-th);display:block;font-family:var(--hei);
-      font-size:11px;color:var(--grey2);letter-spacing:.04em;margin-bottom:3px}
-    table.r td.ty{font-size:17px;padding-top:12px;border-bottom:none}
-    table.r td.ty::before{display:none}
-    .blank{min-width:56px}
-    .rec .rb2{line-height:2.2}
-  }
-  @media print{
-    body{background:#fff;padding:0;font-size:9pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:11mm 15mm}
-    nav{display:none}
-    .step{width:calc(50% - 6px)}
-    @page{size:A4;margin:0}
-  }
-</style>
+<link rel="stylesheet" href="_card.css">
 </head>
 <body>
-<main class="card">
-  <div class="hd">
-    <div class="kicker">家庭博弈学丛书 · 工具卡 AI-05</div>
-    <div class="kicker">V1 · 2026.12</div>
+<div class="sheet">
+
+  <div class="eyebrow">
+    <div>家庭博弈学丛书 01　《AI时代的家庭博弈》　附录一 · 工具卡</div>
+    <div><b>AI-05</b></div>
   </div>
 
-  <h1>五型判定表</h1>
-  <div class="sub">十分钟，先看清这个家卡在哪一型。<b>不给孩子打分，只判结构</b>——判错一次，后面所有的动作都白做。</div>
-
-  <div class="banner"><b>闸门先行。</b>只要出现“不答应就……”，就停在 S1，不要再往下判。因为这时候你看到的其它情况，多数是被吓出来的，不是原因。</div>
-
-  <div class="flow">
-    <div class="step">
-      <div class="sn">STEP 0 ｜ 先判能不能谈</div>
-      <div class="sq">有没有人拿“我不活了／我走了”换东西？</div>
-      <div class="sa">有 → <b>S1 胁迫筹码</b>，停在这里。<br>没有 → 往下走。</div>
-    </div>
-    <div class="step">
-      <div class="sn">STEP 1 ｜ 再看几个人在给</div>
-      <div class="sq">除了你，还有谁在给钱、给饭、给网、给退路？</div>
-      <div class="sa">两个人以上，且<b>祖辈有独立支付</b> → <i>S2a 跨代兜底</i><br>两个人以上，<b>不是祖辈</b> → <i>S2b 单点兜底</i></div>
-    </div>
-    <div class="step">
-      <div class="sn">STEP 2 ｜ 只有一个供给人</div>
-      <div class="sq">两个大人，对同一件事是不是两个说法？</div>
-      <div class="sa">是 → <i>S2c 共识缺失</i>。一个罚一个哄，他就知道找谁。</div>
-    </div>
-    <div class="step">
-      <div class="sn">STEP 3 ｜ 都不命中</div>
-      <div class="sq">这些日子里，<b>你自己</b>有没有连续两小时，不被打断、不用管任何人？</div>
-      <div class="sa">没有 → <i>S3 生存约束</i>。这不是教育问题，是排班问题。</div>
-    </div>
+  <div class="head">
+    <div class="cardno">判 型 卡</div>
+    <h1>五型判定表</h1>
+    <div class="sub">四步勾完就定型　·　不给孩子打分，只判结构　·　判不出就写“待复核”</div>
+    <div class="lead">判型不是为了贴标签，是为了知道<em>先动哪一处</em>。判错一次，后面所有的动作都白做。</div>
   </div>
 
-  <table class="r">
-    <colgroup><col style="width:14%"><col style="width:20%"><col style="width:33%"><col style="width:19%"><col style="width:14%"></colgroup>
-    <thead>
-      <tr><th>型</th><th>一句话</th><th>三个信号，中两个就算</th><th>先做哪一件</th><th>别做什么</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="ty">S1<span>胁迫筹码</span></td>
-        <td data-th="一句话">议事权被“押上自己”接管了</td>
-        <td class="sig" data-th="三个信号，中两个就算">用过“不答应就…”换东西 ／ 因怕出事放弃过本来要守的规矩 ／ 深夜谈判、一天改三次规矩</td>
-        <td class="do" data-th="先做哪一件">只做安全处置与转介</td>
-        <td class="no" data-th="别做什么">一切立规矩</td>
-      </tr>
-      <tr>
-        <td class="ty">S2a<span>跨代兜底</span></td>
-        <td data-th="一句话">祖辈独立供给，你的话被抵消</td>
-        <td class="sig" data-th="三个信号，中两个就算">老人有自己的钱、饭、房 ／ 妈妈说不行，奶奶说“奶奶给” ／ 你不在场，规矩就失效</td>
-        <td class="do" data-th="先做哪一件">两周只做一件事：把通道说清</td>
-        <td class="no" data-th="别做什么">先改“怎么跟孩子说话”</td>
-      </tr>
-      <tr>
-        <td class="ty">S2b<span>单点兜底</span></td>
-        <td data-th="一句话">一个家两本账，给的人不敢说</td>
-        <td class="sig" data-th="三个信号，中两个就算">有人背着另一方给钱 ／ “你妈不知道” ／ 红包、代付、绑的是别人的卡</td>
-        <td class="do" data-th="先做哪一件">让通道可见：谁给、给多少、事先说没说</td>
-        <td class="no" data-th="别做什么">先谈夫妻信任</td>
-      </tr>
-      <tr>
-        <td class="ty">S2c<span>共识缺失</span></td>
-        <td data-th="一句话">只有一个供给人，却有两个版本</td>
-        <td class="sig" data-th="三个信号，中两个就算">同一件事两个说法 ／ 一个罚一个哄 ／ 孩子知道这事该找谁</td>
-        <td class="do" data-th="先做哪一件">只对齐一条：谁去说、什么时候说</td>
-        <td class="no" data-th="别做什么">给孩子立规矩</td>
-      </tr>
-      <tr>
-        <td class="ty">S3<span>生存约束</span></td>
-        <td data-th="一句话">卡在时间、钱、体力本身</td>
-        <td class="sig" data-th="三个信号，中两个就算">事实上一人带 ／ 你自己没有连续两小时可支配 ／ 责骂多于要求</td>
-        <td class="do" data-th="先做哪一件">先划掉一件<b>你给孩子加的</b>非必要事（上学、作业、睡觉不动）</td>
-        <td class="no" data-th="别做什么">“每天十分钟高质量陪伴”</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="box alert" style="margin-top:2.6mm">
+    <div class="bt">闸门先行：只要出现“不答应就……”，就停在 S1，不要再往下判。</div>
+    <div class="bb">因为这时候你看到的其它情况，多数是被吓出来的，不是原因。</div>
+  </div>
 
-  <div class="w"><b>W 预警位</b>（不是新的一型）：正在从 S2 往 S1 滑，但还没滑到。按 S2 处置，<b>过些天再看一眼</b>。别当成 S2 慢慢来。</div>
-
-  <div class="judge">
-    <div class="jt">判错，多半错在这四处</div>
-    <table class="r">
-      <colgroup><col style="width:30%"><col style="width:22%"><col style="width:48%"></colgroup>
-      <thead>
-        <tr><th>你心里想的是</th><th>其实可能是</th><th>就靠这一句分开</th></tr>
-      </thead>
-      <tbody>
-        <tr><td data-th="你心里想的是">“老人教育观念落后，惯孩子”</td><td class="ty" data-th="其实可能是">S2a 跨代兜底</td><td class="sig" data-th="就靠这一句分开">看老人有没有<b>独立的支付能力</b>。只是嘴上护、钱还是你出 → 不是 S2a，是共识问题。</td></tr>
-        <tr><td data-th="你心里想的是">“这孩子太任性，被惯坏了”</td><td class="ty" data-th="其实可能是">S1 胁迫筹码</td><td class="sig" data-th="就靠这一句分开">看筹码里有没有“人”。<b>任性要的是东西，劫持押的是自己。</b>押自己 → S1。</td></tr>
-        <tr><td data-th="你心里想的是">“孩子会钻空子”</td><td class="ty" data-th="其实可能是">S2c 共识缺失</td><td class="sig" data-th="就靠这一句分开">他钻空子，是因为<b>有空子</b>。他不是不听，是知道还有第二个裁判。</td></tr>
-        <tr><td data-th="你心里想的是">“她根本不重视孩子”</td><td class="ty" data-th="其实可能是">S3 生存约束</td><td class="sig" data-th="就靠这一句分开">看<b>她自己</b>有没有连续两小时可支配。没有 → S3。那不是态度，是余量。</td></tr>
-      </tbody>
+  <div class="sec">
+    <div class="sech"><span class="n">判 型</span><span class="t">四步，勾哪个就看哪个落点</span><span class="r">从上往下，命中就停</span></div>
+    <table>
+      <tr><th style="width:6%">步</th><th style="width:46%">问自己这一句，然后勾</th><th>勾中哪个，就落到哪一型</th></tr>
+      <tr>
+        <td class="b">0</td>
+        <td class="b">有没有人拿“我不活了／我走了”换东西？<br><span style="font-weight:400">□ 有　　□ 没有</span></td>
+        <td>有 → <b>S1 胁迫筹码</b>，停在这里，不要再往下判</td>
+      </tr>
+      <tr>
+        <td class="b">1</td>
+        <td class="b">除了你，还有谁在给钱、给饭、给网、给退路？<br><span style="font-weight:400">□ 祖辈　□ 另一半　□ 亲戚朋友　□ 平台／代付</span></td>
+        <td>勾两个以上：祖辈有独立支付 → <b>S2a 跨代兜底</b>；不是祖辈 → <b>S2b 单点兜底</b></td>
+      </tr>
+      <tr>
+        <td class="b">2</td>
+        <td class="b">只有一个供给人：两个大人对同一件事，是不是两个说法？<br><span style="font-weight:400">□ 是　　□ 不是</span></td>
+        <td>是 → <b>S2c 共识缺失</b>（一个罚一个哄，他就知道该找谁）</td>
+      </tr>
+      <tr>
+        <td class="b">3</td>
+        <td class="b">你自己有没有连续两小时，不被打断、不用管任何人？<br><span style="font-weight:400">□ 有　　□ 没有</span></td>
+        <td>没有 → <b>S3 生存约束</b>（这不是教育问题，是排班问题）</td>
+      </tr>
     </table>
   </div>
 
-  <div class="rec">
-    <div class="rt2">这一次判定</div>
-    <div class="rb2">
-      日期 <span class="blank"></span>　判定为 <span class="blank"></span> 型<br>
-      依据（打勾）：□ 有人押上自己　□ 两个以上人在给　□ 祖辈独立支付　□ 两个大人两个说法　□ 她自己没有连续两小时可支配　□ 判不出，待复核<br>
-      下次复核 <span class="blank"></span>　复测：S2 过些天看一眼　·　W 位更勤一些　·　S3 不设复测，先减要求
+  <div class="sec">
+    <div class="sech"><span class="n">对 照</span><span class="t">五个型，各先做哪一件</span><span class="r">三个信号中两个就算</span></div>
+    <table>
+      <tr><th style="width:15%">型</th><th style="width:22%">一句话</th><th style="width:36%">三个信号，中两个就算</th><th>先做哪一件</th></tr>
+      <tr><td class="b">S1 胁迫筹码</td><td>议事权被“押上自己”接管了</td><td>用过“不答应就…”换东西／因怕出事放弃过规矩／深夜谈判、一天改三次</td><td>只做安全处置与转介；<span class="red">一切立规矩都别做</span></td></tr>
+      <tr><td class="b">S2a 跨代兜底</td><td>祖辈独立供给，你的话被抵消</td><td>老人有自己的钱、饭、房／你说不行，奶奶说“奶奶给”／你不在场规矩就失效</td><td>两周只做一件事：把通道说清</td></tr>
+      <tr><td class="b">S2b 单点兜底</td><td>一个家两本账，给的人不敢说</td><td>有人背着另一方给钱／“你妈不知道”／红包、代付绑的是别人的卡</td><td>让通道可见：谁给、多少、事先说没说</td></tr>
+      <tr><td class="b">S2c 共识缺失</td><td>只有一个供给人，却有两个版本</td><td>同一件事两个说法／一个罚一个哄／他知道这事该找谁</td><td>只对齐一条：谁去说、什么时候说</td></tr>
+      <tr><td class="b">S3 生存约束</td><td>卡在时间、钱、体力本身</td><td>事实上一人带／你没有连续两小时可支配／责骂多于要求</td><td>先划掉一件<b>你给他加的</b>非必要事（上学、作业、睡觉不动）</td></tr>
+    </table>
+    <div class="shint"><b>W 预警位</b>（不是新的一型）：正在从 S2 往 S1 滑，但还没滑到。按 S2 处置，过些天再看一眼。别当成 S2 慢慢来。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">校 准</span><span class="t">判错，多半错在这三处</span></div>
+    <table>
+      <tr><th style="width:30%">你心里想的是</th><th style="width:20%">其实可能是</th><th>就靠这一句分开</th></tr>
+      <tr><td class="b">“这孩子太任性，被惯坏了”</td><td>S1 胁迫筹码</td><td>看筹码里有没有“人”。任性要的是东西，劫持押的是自己。押自己 → S1。</td></tr>
+      <tr><td class="b">“老人观念落后，惯孩子”</td><td>S2a 跨代兜底</td><td>看老人有没有<b>独立支付能力</b>。只是嘴上护、钱还是你出 → 不是 S2a，是共识问题。</td></tr>
+      <tr><td class="b">“她根本不重视孩子”</td><td>S3 生存约束</td><td>看<b>她自己</b>有没有连续两小时可支配。没有 → S3，那不是态度，是余量。</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">记 录</span><span class="t">这一次判定</span></div>
+    <div class="rows" style="margin-top:1.2mm">
+      <div class="row"><span class="c">日期</span><span>＿＿＿＿＿＿</span><span class="k">我判为</span><span>＿＿＿ 型</span><span class="k">判不出就写：待复核</span></div>
+      <div class="row"><span class="c">依据</span><span>□ 有人押上自己　□ 两人以上在给　□ 祖辈独立支付　□ 两个大人两个说法　□ 没有连续两小时</span></div>
+      <div class="row" style="border-bottom:none"><span class="c">复测</span><span>S2 过些天看一眼　·　W 位更勤一些　·　S3 不设复测，先减要求</span></div>
     </div>
   </div>
 
-  <div class="rules">
-    <div><span class="rn">规矩一</span><b>要改的从来不是孩子。</b>S2 改通道，S2c 改两个人的说法，S3 改要求本身。改孩子，改不动。</div>
-    <div><span class="rn">规矩二</span><b>先剥污染，再看症状。</b>S1 在场时，其它维度都不作数——怕出事的家长，会给出更多、更让步、更不一致。</div>
-    <div><span class="rn">规矩三</span><b>判不出就写“待复核”。</b>不许硬塞进 S3。S3 是最后一格，不是垃圾桶。</div>
+  <div class="kick">
+    <p>要改的从来不是孩子：S2 改通道，S2c 改两个人的说法，S3 改要求本身。</p>
+    <div class="why">判不出就写“待复核”，不许硬塞进 S3——S3 是最后一格，不是垃圾桶。</div>
   </div>
 
   <div class="foot">
-    <span>依据：家庭结构（Minuchin）／亲代投资（Trivers）／威胁议价（Schelling）／行为模型（Fogg）／袁氏世范</span>
-    <span>家庭博弈 · 创作说明版</span>
+    <div>宸铭视界 · 破壁小海马　著　｜　依据：家庭结构（Minuchin）／亲代投资（Trivers）／威胁议价（Schelling）<br>本卡为家庭内部结构判定工具，不是临床诊断，无法律效力；涉自伤、轻生、离家，先按高危流程处置</div>
+    <div class="r">CC BY-NC-SA 4.0<br>可自行打印，请勿改名删源</div>
   </div>
-</main>
 
-<nav>
-  <a href="ai-04.html">← AI-04 我家现在是什么结构</a>
-  <a href="ai-06.html">AI-06 这条约定，作不作数 →</a>
-</nav>
+</div>
 </body>
 </html>

@@ -1,188 +1,135 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-10 我家的章程 · 家庭博弈学丛书</title>
-<style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#9A9C9E;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F; --blue2:#3B6FB6;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:760px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.1em;color:var(--grey)}
-  h1{font-family:var(--hei);font-size:clamp(24px,5.8vw,32px);line-height:1.32;
-     margin-top:10px;font-weight:700;letter-spacing:.03em}
-  .sub{font-family:var(--hei);font-size:14px;color:#4A4C4E;margin-top:8px;line-height:1.7}
-  .sub b{color:var(--blue)}
-
-  .grid{margin-top:18px}
-  .row{display:flex;gap:14px}
-  .row + .row{margin-top:14px}
-  .cell{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px}
-  .hdc{display:flex;align-items:baseline;gap:8px}
-  .no{font-family:var(--hei);font-size:12px;color:var(--grey2)}
-  .nm{font-size:17px;font-weight:700;letter-spacing:.02em}
-  .ask{font-family:var(--hei);font-size:12.5px;color:#76797C;margin-top:5px;line-height:1.6;min-height:34px}
-  .wl{border-bottom:1px solid #C9C7BF;height:30px}
-  .sub2{font-family:var(--hei);font-size:11.5px;color:var(--grey2);letter-spacing:.05em;margin-top:10px}
-
-  .c1{border-top:4px solid var(--blue2)}
-  .c2{border-top:4px solid #5D9E8A}
-  .c3{border-top:4px solid #C9A227}
-  .c4{border-top:4px solid var(--red)}
-  .c5{border-top:4px solid #7A8CA8}
-  .c6{border-top:4px solid #8A7A6A}
-
-  .pair{margin-top:12px}
-  .pl{font-family:var(--hei);font-size:12px;color:#8F2E2E;letter-spacing:.05em}
-  .pr{display:flex;gap:8px;margin-top:4px}
-  .pn{flex:0 0 14px;font-family:var(--hei);font-size:12px;color:var(--grey2);padding-top:6px}
-  .pb{flex:1 1 auto;border-bottom:1px solid #C9C7BF;height:30px}
-  .fix{margin-top:14px;background:#FBEDEE;border-radius:5px;padding:9px 12px}
-  .fl{font-family:var(--hei);font-size:11.5px;color:#8F2E2E;letter-spacing:.05em}
-  .fd{font-size:14px;line-height:1.6;margin-top:3px}
-
-  .sign{margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px}
-  .st{font-family:var(--hei);font-size:14.5px;font-weight:700}
-  .sn{font-family:var(--hei);font-size:12.5px;color:#76797C;line-height:1.6;margin-top:5px}
-  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:12px;
-        font-family:var(--hei);font-size:13px;color:#5A6066}
-  .ml{display:flex;align-items:flex-end}
-  .mb{display:inline-block;width:120px;border-bottom:1px solid #C9C7BF;height:22px;margin-left:8px}
-  .sig{display:flex;gap:12px;margin-top:12px}
-  .sg{display:flex;flex-direction:column;min-width:0}
-  .g1{flex:0 0 100px}
-  .g2{flex:1 1 auto}
-  .g3{flex:0 0 90px}
-  .sh{font-family:var(--hei);font-size:11px;color:var(--grey2);letter-spacing:.04em;height:18px}
-  .sb{border-bottom:1px solid #C9C7BF;height:26px}
-
-  .rules{margin-top:16px;background:#F4F3EE;border-radius:5px;padding:11px 14px;
-         font-family:var(--hei);font-size:13px;line-height:1.75;color:#3A3C3E}
-  .rules b{color:var(--blue)}
-
-  .warn{margin-top:14px;font-family:var(--hei);font-size:12.5px;color:var(--grey);line-height:1.75}
-  .warn b{color:var(--red)}
-
-  .foot{margin-top:22px;padding-top:12px;border-top:1px solid #E4E3DD;
-        font-family:var(--hei);font-size:11px;color:#8A8C8E;line-height:1.7;
-        display:flex;justify-content:space-between;gap:12px}
-  nav{max-width:760px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media (max-width:640px){
-    .row{flex-direction:column;gap:14px}
-    .row + .row{margin-top:14px}
-    .ask{min-height:0}
-    .foot{flex-direction:column;gap:4px}
-    .mb{width:90px}
-  }
-  @media print{
-    body{background:#fff;padding:0;font-size:10pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:11mm 14mm}
-    nav{display:none}
-    @page{size:A4;margin:0}
-  }
-</style>
+<link rel="stylesheet" href="_card.css">
 </head>
 <body>
-<main class="card">
+<div class="sheet">
 
-  <div class="kicker">家庭博弈学丛书 · AI-10 我家的章程</div>
-  <h1>我家的章程</h1>
-  <div class="sub">六格，每格一条，全文不超过六条。写完签字上墙。<br>
-    这张纸是<b>给全家看的</b>——它是三张纸里唯一一张可以给孩子看、可以上墙的。</div>
+  <div class="eyebrow">
+    <div>家庭博弈学丛书 01　《AI时代的家庭博弈》　附录一 · 工具卡</div>
+    <div><b>AI-10</b></div>
+  </div>
 
-  <div class="grid">
-    <div class="row">
-      <div class="cell c1">
-        <div class="hdc"><span class="no">01</span><span class="nm">信心</span></div>
-        <div class="ask">这一条，我上一次做到了吗？</div>
-        <div class="wl"></div><div class="wl"></div>
-      </div>
-      <div class="cell c2">
-        <div class="hdc"><span class="no">02</span><span class="nm">能力</span></div>
-        <div class="ask">要花他多少时间、多少钱，要不要先说服另一个人？</div>
-        <div class="wl"></div><div class="wl"></div>
-      </div>
-    </div>
+  <div class="head">
+    <div class="cardno">章 程 卡</div>
+    <h1>我家的章程</h1>
+    <div class="sub">六格，每格一条，全文不超过六条　·　写完签字上墙</div>
+    <div class="lead">这是十张卡里<em>唯一一张可以给孩子看、可以上墙的</em>。它能上墙，是因为它不针对人。</div>
+  </div>
 
-    <div class="row">
-      <div class="cell c3">
-        <div class="hdc"><span class="no">03</span><span class="nm">动力</span></div>
-        <div class="ask">他不做的时候，我给什么、不给什么？</div>
-        <div class="sub2">我给</div>
-        <div class="wl"></div><div class="wl"></div>
-        <div class="sub2">我不给</div>
-        <div class="wl"></div><div class="wl"></div>
-      </div>
-      <div class="cell c4">
-        <div class="hdc"><span class="no">04</span><span class="nm">关系</span></div>
-        <div class="ask">哪些事我们不追究？这一格成对写，两样都要有。</div>
-        <div class="pair">
-          <div class="pl">我们不计较的三件事（全家一起填）</div>
-          <div class="pr"><div class="pn">1</div><div class="pb"></div></div>
-          <div class="pr"><div class="pn">2</div><div class="pb"></div></div>
-          <div class="pr"><div class="pn">3</div><div class="pb"></div></div>
+  <div class="sec">
+    <div class="sech"><span class="n">第 一 步</span><span class="t">六格，勾一条现成的，再把它写成你家的</span><span class="r">每格只留一条</span></div>
+    <div class="g3" style="margin-top:1.6mm">
+
+      <div class="box" style="margin-top:0">
+        <div class="bt">01　信心</div>
+        <div class="shint" style="margin-top:.5mm">这一条，我上一次做到了吗</div>
+        <div class="rows" style="margin-top:.6mm">
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>每天晚饭在桌上</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt;border-bottom:none"><span class="c">□</span><span>周末有一次不被打断</span></div>
         </div>
-        <div class="fix">
-          <div class="fl">我们不传的话</div>
-          <div class="fd">谁听见的话，谁自己消化，不转述给第三个人。</div>
+        <div class="wline" style="height:5mm"></div>
+      </div>
+
+      <div class="box" style="margin-top:0">
+        <div class="bt">02　能力</div>
+        <div class="shint" style="margin-top:.5mm">要花多少钱、多少时间，要不要先说服另一个人</div>
+        <div class="rows" style="margin-top:.6mm">
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>每月多少钱说死</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt;border-bottom:none"><span class="c">□</span><span>先跟另一半对齐</span></div>
+        </div>
+        <div class="wline" style="height:5mm"></div>
+      </div>
+
+      <div class="box" style="margin-top:0">
+        <div class="bt">03　动力</div>
+        <div class="shint" style="margin-top:.5mm">他不做的时候，我给什么、不给什么</div>
+        <div class="rows" style="margin-top:.6mm">
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>给：＿＿＿＿＿</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt;border-bottom:none"><span class="c">□</span><span>不给：＿＿＿＿＿</span></div>
+        </div>
+        <div class="wline" style="height:5mm"></div>
+      </div>
+
+      <div class="box" style="margin-top:1.8mm">
+        <div class="bt">04　关系</div>
+        <div class="shint" style="margin-top:.5mm">我们不计较的三件事（全家一起定）</div>
+        <div class="rows" style="margin-top:.6mm">
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>房间乱到什么程度不管</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>我们不计较：＿＿＿＿</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt;border-bottom:none"><span class="c">□</span><span>不传的话：谁听见谁消化</span></div>
         </div>
       </div>
-    </div>
 
-    <div class="row">
-      <div class="cell c5">
-        <div class="hdc"><span class="no">05</span><span class="nm">环境</span></div>
-        <div class="ask">这条要成立，家里得先有哪样东西？</div>
-        <div class="sub2">钱怎么给</div>
-        <div class="wl"></div>
-        <div class="sub2">账谁看得见</div>
-        <div class="wl"></div>
+      <div class="box" style="margin-top:1.8mm">
+        <div class="bt">05　环境</div>
+        <div class="shint" style="margin-top:.5mm">这条要成立，家里得先有哪样东西</div>
+        <div class="rows" style="margin-top:.6mm">
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>一个看得见的账（谁给、多少）</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt;border-bottom:none"><span class="c">□</span><span>一张贴着的纸（不是存在手机里）</span></div>
+        </div>
+        <div class="wline" style="height:5mm"></div>
       </div>
-      <div class="cell c6">
-        <div class="hdc"><span class="no">06</span><span class="nm">工程</span></div>
-        <div class="ask">破了谁记？多久看一次？能不能改回去？</div>
-        <div class="wl"></div><div class="wl"></div>
+
+      <div class="box" style="margin-top:1.8mm">
+        <div class="bt">06　工程</div>
+        <div class="shint" style="margin-top:.5mm">破了谁记？多久看一次？能不能改回去</div>
+        <div class="rows" style="margin-top:.6mm">
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt"><span class="c">□</span><span>破了记账，不骂人</span></div>
+          <div class="row" style="padding:.6mm 0;font-size:7.1pt;border-bottom:none"><span class="c">□</span><span>两周看一次，能改回去</span></div>
+        </div>
+        <div class="wline" style="height:5mm"></div>
       </div>
+
     </div>
   </div>
 
-  <div class="sign">
-    <div class="st">签字：不签“我同意全部”，签“我负责第几条”</div>
-    <div class="sn">六条全签，等于六条都没人负责；签一条，那条才有人守。签不动不是他叛逆，是这个家还没有能兑现的人。</div>
-    <div class="meta"><div class="ml">订立日<span class="mb"></span></div><div class="ml">下一次全家回看<span class="mb"></span></div></div>
-    <div class="sig"><div class="sg g1"><div class="sh">姓名</div><div class="sb"></div></div><div class="sg g2"><div class="sh">我负责第　　　　条</div><div class="sb"></div></div><div class="sg g3"><div class="sh">签</div><div class="sb"></div></div></div>
-    <div class="sig"><div class="sg g1"><div class="sh">&nbsp;</div><div class="sb"></div></div><div class="sg g2"><div class="sh">&nbsp;</div><div class="sb"></div></div><div class="sg g3"><div class="sh">&nbsp;</div><div class="sb"></div></div></div>
-    <div class="sig"><div class="sg g1"><div class="sh">&nbsp;</div><div class="sb"></div></div><div class="sg g2"><div class="sh">&nbsp;</div><div class="sb"></div></div><div class="sg g3"><div class="sh">&nbsp;</div><div class="sb"></div></div></div>
+  <div class="sec">
+    <div class="sech"><span class="n">上 墙 前</span><span class="t">四问自检，四问都过才贴上去</span></div>
+    <div class="rows" style="margin-top:1.2mm">
+      <div class="row"><span class="c">□</span><span>孩子看一眼，不会觉得“这是针对我的”</span><span class="c" style="margin-left:auto">□</span><span>每条都能在两周内看出破没破</span></div>
+      <div class="row" style="border-bottom:none"><span class="c">□</span><span>有一条是“我们不管”的（没有它，这是管制清单）</span><span class="c" style="margin-left:auto">□</span><span>全文不超过六条</span></div>
+    </div>
   </div>
 
-  <div class="rules"><b>三条纪律</b>　① 六格不加第七格　② 每格只写一条，全文不超过六条——<b>底线越长，越一条都守不住</b>　③ 必须有“我们不管”的一条，没有这一条，这张纸是管制清单，不是章程</div>
+  <div class="sec">
+    <div class="sech"><span class="n">第 二 步</span><span class="t">写完之后，先别贴</span><span class="r">这三条不过，贴上去也是废纸</span></div>
+    <div class="rows" style="margin-top:1.2mm">
+      <div class="row"><span class="c">□</span><span><b>只算能兑现的</b>：每一条问一句“我这两周能不能做到”，做不到的当场划掉</span></div>
+      <div class="row"><span class="c">□</span><span><b>一条一条签</b>：谁签哪条，谁负责——不签“我同意全部”</span></div>
+      <div class="row" style="border-bottom:none"><span class="c">□</span><span><b>贴的位置</b>：贴在全家都看得见的地方，不贴在他房门上——贴门上那不是章程，是通牒</span></div>
+    </div>
+    <div class="shint">章程不是一次写完的。第一次能立住三条，就已经比六条全写、一条不落的强。</div>
+  </div>
 
-  <div class="warn">上墙前过一遍：孩子看一眼，会不会觉得<b>“这是针对我的”</b>？会，就写错了。每条都要能在<b>两周内</b>看出破没破；看不出，那不是条款，是愿望。</div>
+  <div class="sec">
+    <div class="sech"><span class="n">签 字</span><span class="t">不签“我同意全部”，签“我负责第几条”</span><span class="r">六条全签＝六条没人负责</span></div>
+    <table>
+      <tr><th style="width:26%">姓名</th><th style="width:38%">我负责第 ＿＿ 条</th><th style="width:18%">签名</th><th>日期</th></tr>
+      <tr><td style="height:12mm">　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td style="height:12mm">　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td style="height:12mm">　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td style="height:12mm">　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td style="height:12mm">　</td><td>　</td><td>　</td><td>　</td></tr>
+      <tr><td style="height:12mm">　</td><td>　</td><td>　</td><td>　</td></tr>
+    </table>
+    <div class="shint">家里几个人签几行，一人一行；六行还不够，另起一张续页，别在格子里挤。<br>订立日 ＿＿＿＿＿＿　　下一次全家回看 ＿＿＿＿＿＿（两周后）</div>
+  </div>
+
+  <div class="kick">
+    <p>三条纪律：不加第七格　·　每格只写一条　·　必须有一条“我们不管”。</p>
+    <div class="why">底线越长，越一条都守不住。签不动不是他叛逆，是这个家还没有能兑现的人。</div>
+  </div>
 
   <div class="foot">
-    <span>宸铭视界 · 破壁小海马　2026-12　｜　家庭内部共识文件，非临床心理测评，无法律效力</span>
-    <span>AI-10 ／ 共 1 页</span>
+    <div>宸铭视界 · 破壁小海马　著　｜　与《体系底册（内参版）》T16 同源　｜　这张可以上墙、可以给孩子看<br>本卡为家庭内部共识文件，不是临床心理测评，无法律效力</div>
+    <div class="r">CC BY-NC-SA 4.0<br>可自行打印，请勿改名删源</div>
   </div>
-</main>
 
-<nav>
-  <a href="ai-09.html">← AI-09 哪些该分，哪些该让</a>
-  <a href="index.html">全部十张 →</a>
-</nav>
+</div>
 </body>
 </html>

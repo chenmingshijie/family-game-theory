@@ -3,145 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-03 这本账，我算的是哪一笔 · 家庭博弈学丛书</title>
+<title>AI-03 这本账我算的是哪一笔 · 家庭博弈学</title>
+<meta name="description" content="AI-03 这本账我算的是哪一笔：钱的账、时间的账、承诺的账，分开算。">
 <style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#9A9A90;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:640px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .tear{border-top:1px dashed #C9C6BC;margin-bottom:18px}
-
-  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
-
-  h1{font-family:var(--hei);font-size:clamp(23px,5.9vw,31px);line-height:1.32;
-     margin-top:10px;font-weight:700;letter-spacing:.01em}
-  .sub{font-family:var(--hei);font-size:14.5px;color:#4A4C4E;margin-top:8px;line-height:1.65}
-  .sub b{color:var(--red)}
-
-  .sec{margin-top:26px}
-  .qn{font-family:var(--hei);font-size:12px;color:var(--brown);letter-spacing:.1em}
-  .qt{font-size:17px;font-weight:700;margin-top:5px;line-height:1.5}
-  .qh{font-family:var(--hei);font-size:13px;color:var(--grey);margin-top:5px;line-height:1.65}
-
-  .moneyline{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin-top:12px;
-             font-family:var(--hei);font-size:14px}
-  .box{display:inline-block;min-width:84px;height:28px;border-bottom:1.5px solid var(--ink)}
-  .box.w2{min-width:110px}
-  .box.w3{min-width:170px}
-
-  .chk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-family:var(--hei);font-size:14px}
-  .chk .lead{color:var(--grey)}
-
-  .lines{margin-top:10px}
-  .lines div{height:44px;border-bottom:1px solid #C9C6BC}
-
-  .note{margin-top:26px;background:#F4F3EE;border-left:4px solid var(--brown);padding:16px 16px 16px 14px}
-  .note .h{font-family:var(--hei);font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:8px}
-  .note ul{list-style:none}
-  .note li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14.5px;line-height:1.7}
-  .note li::before{content:"—";position:absolute;left:0;color:var(--grey2)}
-  .note b{color:var(--brown)}
-
-  .rule{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:12px}
-  .rule .rt{font-family:var(--hei);font-size:13px;font-weight:700;letter-spacing:.04em}
-  .rule .rb{font-family:var(--hei);font-size:13.5px;line-height:1.8;margin-top:8px;color:var(--ink2)}
-  .rule .rb b{color:var(--red)}
-
-  .foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:12px;
-        border-top:1px solid var(--line2);font-family:var(--hei);font-size:11px;color:var(--grey2)}
-  nav{max-width:640px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media (max-width:430px){
-    .chk{gap:8px 14px;-webkit-column-gap:14px}
-    .box{min-width:64px}
-    .box.w2{min-width:84px}
-    .box.w3{min-width:100%;flex:1 1 100%}
-  }
-  @media print{
-    body{background:#fff;padding:0;font-size:9pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:8mm 11mm}
-    nav{display:none}
-    @page{size:A5;margin:0}
-  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#FBFBF9;color:#1E1A16;
+       font-family:"SimSun","STSong",serif;font-size:16px;line-height:1.85}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 18px 48px}
+  a{color:#7A2A22}
+  .top{font-size:13px;color:#8a8078;margin:0 0 18px}
+  .kicker{font-size:12px;letter-spacing:.12em;color:#8a8078;margin:0 0 6px}
+  h1{font-family:"SimHei","STHeiti",sans-serif;font-weight:normal;
+      font-size:28px;line-height:1.35;margin:0 0 10px}
+  .one{font-size:15px;color:#4a423c;margin:0 0 18px}
+  .shot{display:block;width:100%;height:auto;border:1px solid #E5E2DA;border-radius:4px;background:#fff}
+  .hint{font-size:13px;color:#8a8078;margin:8px 0 0}
+  .btn{display:block;text-align:center;background:#7A2A22;color:#FBFBF9;
+        text-decoration:none;padding:15px 10px;border-radius:6px;margin:22px 0 10px;
+        font-family:"SimHei","STHeiti",sans-serif;font-size:16px}
+  .btn2{display:block;text-align:center;border:1px solid #CFC3AF;color:#4a423c;
+         text-decoration:none;padding:13px 10px;border-radius:6px;margin:0 0 18px;font-size:15px}
+  hr{border:none;border-top:1px solid #E5E2DA;margin:26px 0 16px}
+  .foot{font-size:13px;color:#8a8078;line-height:1.9}
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="tear"></div>
+<div class="wrap">
+  <p class="top"><a href="../cards.html">← 十张纸</a></p>
+  <p class="kicker">AI-03　·　账目卡</p>
+  <h1>这本账我算的是哪一笔</h1>
+  <p class="one">钱的账、时间的账、承诺的账，分开算。</p>
 
-  <div class="hd">
-    <div class="kicker">家庭博弈学丛书 · 工具卡 AI-03</div>
-    <div class="kicker">V1 · 2026.12</div>
-  </div>
+  <a href="../../01_工具卡/AI-03_这本账我算的是哪一笔_A4.png"><img class="shot" src="thumbs/AI-03.png" alt="AI-03 这本账我算的是哪一笔"></a>
+  <p class="hint">点图看原大。手机上字会小，这是打印用的卡，A4 印出来字才够大。</p>
 
-  <h1>这本账，我算的是哪一笔</h1>
-  <div class="sub">三个问题，十分钟。<b>不用给孩子看，也不用给自己打分</b>——只是把两本账摊到同一张桌上。</div>
+  <a class="btn" href="../../01_工具卡/AI-03_这本账我算的是哪一笔_A4.pdf">下载 / 打印 A4（PDF）</a>
+  <a class="btn2" href="../../01_工具卡/HTML源/ai-03.html">在电脑上看网页版</a>
 
-  <section class="sec">
-    <div class="qn">① 从哪儿挪</div>
-    <div class="qt">最近吵的那一笔，钱是从哪儿挪出来的</div>
-    <div class="qh">写下来源，别写“省着点”：车险／菜钱／补课费／加班／老人的药／自己的烟钱。</div>
-    <div class="moneyline">金额 <span class="box"></span> 元，从 <span class="box w2"></span> 挪</div>
-    <div class="chk">
-      <span class="lead">他那边看的是：</span><span>□ 够不够</span><span>□ 凭什么别人有</span><span>□ 你们说过要给</span>
-    </div>
-  </section>
+  <p class="hint">按 A4 原大打印，别缩印——缩了，勾选框就写不进去了。</p>
 
-  <section class="sec">
-    <div class="qn">② 能不能追索</div>
-    <div class="qt">我答应过的那件事，他拿什么来要</div>
-    <div class="qh">空头承诺养出短视的孩子。有日子、有凭据、有替代时点，才叫承诺。</div>
-    <div class="moneyline">答应的事 <span class="box w3"></span></div>
-    <div class="moneyline">日子 <span class="box"></span></div>
-    <div class="chk">
-      <span class="lead">凭据：</span><span>□ 口头</span><span>□ 微信</span><span>□ 写在纸上</span>
-      <span class="lead">｜做不到时说过替代时点：</span><span>□ 说过</span><span>□ 没说过</span>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="qn">③ 跟谁比</div>
-    <div class="qt">他心里的那把尺子，是谁</div>
-    <div class="qh">不是问“跟谁玩”，是问他拿谁当参照点：表哥／同桌／班里那个“什么都没有”的人。</div>
-    <div class="lines"><div></div><div></div><div></div></div>
-  </section>
-
-  <div class="note">
-    <div class="h">三问答完，只看一行</div>
-    <ul>
-      <li>三问都答得上来：你们吵的是<b>数目</b>，谈得拢。</li>
-      <li>有一问答不上来：你们吵的是<b>汇率</b>，先别谈数目，先谈这一问。</li>
-    </ul>
-  </div>
-
-  <div class="rule">
-    <div class="rt">一句话带走</div>
-    <div class="rb">他不是不讲理，他是在用他的账本讲他的理。<b>你要的不是他认你的价，是先把汇率摆到桌面上。</b></div>
-  </div>
-
-  <div class="foot">
-    <div>AI-03 ｜ 第一册 · 第 2 章配套</div>
-    <div>十分钟，一次就够</div>
-  </div>
-</main>
-
-<nav>
-  <a href="ai-02.html">← AI-02 我打算管到哪一年</a>
-  <a href="ai-04.html">AI-04 我家现在是什么结构 →</a>
-</nav>
+  <hr>
+  <p class="foot">宸铭视界 · 破壁小海马　｜　CC BY-NC-SA 4.0：可打印、可转发，须署名、非商业、同样方式共享。<br>
+  <a href="../cards.html">← 回到十张纸</a>　｜　<a href="../index.html">首页</a></p>
+</div>
 </body>
 </html>

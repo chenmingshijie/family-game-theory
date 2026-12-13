@@ -1,0 +1,101 @@
+/* 家庭博弈学丛书 · 工具卡 共用样式（打印优先 A4） */
+:root{
+  --ink:#1E1A16; --ink2:#3A322C; --grey:#6B6058; --grey2:#96887A;
+  --accent:#8C4A3F; --red:#7A2A22; --line:#CFC3AF; --line2:#E6DCC9;
+  --bg:#F7F1E3; --card:#FBF7EE; --fill:#F2EADB;
+  --song:"SimSun","STSong",serif;
+  --hei:"SimHei","STHeiti",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{font-family:var(--song);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.sheet{width:210mm;height:296mm;margin:0 auto;background:var(--bg);
+       padding:9mm 13mm 7mm;display:flex;flex-direction:column;overflow:hidden}
+
+/* 页眉 */
+.eyebrow{display:flex;justify-content:space-between;align-items:baseline;
+         font-size:7.2pt;color:var(--grey2);letter-spacing:.05em;
+         border-bottom:.6pt solid var(--line);padding-bottom:1.6mm;flex:0 0 auto}
+.eyebrow b{color:var(--accent);font-weight:400;letter-spacing:.1em}
+
+/* 标题区 */
+.head{padding:3mm 0 0;flex:0 0 auto}
+.cardno{font-size:7.2pt;color:var(--accent);letter-spacing:.24em}
+h1{font-size:21pt;letter-spacing:.08em;line-height:1.26;font-weight:700;margin-top:.6mm}
+
+/* 标题与强调统一走黑体：宋体没有粗体，伪粗会被打印成图形字体，部分阅读器显示成方框 */
+h1,.bt,.sech .t,th,td.b,b,strong,.row b,.kick p{font-family:var(--hei);font-weight:400;letter-spacing:.01em}
+h1{letter-spacing:.06em}
+.sub{font-size:8.4pt;color:var(--grey);margin-top:1.4mm;line-height:1.5}
+.lead{font-size:9pt;margin-top:1.8mm;line-height:1.5;color:var(--ink2)}
+.lead em,.red{font-style:normal;color:var(--accent)}
+
+/* 段落 */
+.sec{margin-top:3.2mm;flex:0 0 auto}
+.sech{display:flex;align-items:baseline;gap:2mm;border-bottom:.5pt solid var(--line2);padding-bottom:1mm}
+.sech .n{font-size:7.4pt;color:var(--accent);letter-spacing:.14em;flex:0 0 auto}
+.sech .t{font-size:9.4pt;font-weight:700;letter-spacing:.02em}
+.sech .r{margin-left:auto;font-size:7pt;color:var(--grey2);flex:0 0 auto}
+.shint{font-size:7.2pt;color:var(--grey);margin-top:1.2mm;line-height:1.45}
+
+/* 勾选行 */
+.rows{margin-top:1.4mm}
+.row{display:flex;gap:2.4mm;align-items:baseline;padding:1.15mm 0;
+     border-bottom:.4pt dotted var(--line2);font-size:7.8pt;line-height:1.42}
+.row .c{color:var(--grey);flex:0 0 auto;font-size:7.4pt}
+.row .k{margin-left:auto;color:var(--accent);font-size:7pt;flex:0 0 auto;white-space:nowrap}
+.row .q{color:var(--grey2);font-size:6.9pt}
+.tick{margin-left:auto;display:flex;gap:2mm;flex:0 0 auto;font-size:7.2pt;color:var(--grey);white-space:nowrap}
+
+/* 卡片块 */
+.box{border:.7pt solid var(--line);background:var(--card);padding:2.4mm 3mm;margin-top:2.4mm}
+.box.alert{border-color:var(--red);background:#F6EDE6}
+.box.alert .bt{color:var(--red)}
+.bt{font-size:8.6pt;font-weight:700;letter-spacing:.02em}
+.bb{font-size:7.6pt;line-height:1.5;margin-top:1.2mm;color:var(--ink2)}
+
+/* 栅格 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.2mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm}
+
+/* 表 */
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.2pt;margin-top:1.6mm}
+th{text-align:left;font-weight:400;color:var(--accent);font-size:6.9pt;
+   border-bottom:.5pt solid var(--line);padding:1mm .8mm .8mm 0}
+td{border-bottom:.4pt dotted var(--line2);padding:1.1mm .8mm 1mm 0;
+   color:var(--ink2);vertical-align:top;line-height:1.4}
+td.b{font-weight:700;color:var(--ink)}
+
+/* 书写线 */
+.wline{height:6.2mm;border-bottom:.5pt solid var(--line)}
+.wlines .wline:first-child{margin-top:1mm}
+
+/* 判定 */
+.kick{margin-top:auto;padding-top:2mm;border-top:1.1pt solid var(--accent);flex:0 0 auto}
+.kick p{font-size:10.2pt;color:var(--accent);line-height:1.45;letter-spacing:.01em}
+.kick .why{font-size:7.4pt;color:var(--grey);margin-top:1mm;line-height:1.45}
+
+/* 页脚 */
+.foot{margin-top:1.6mm;display:flex;justify-content:space-between;gap:4mm;
+      font-size:6.4pt;color:var(--grey2);line-height:1.45;flex:0 0 auto}
+.foot .r{text-align:right;white-space:nowrap}
+
+/* 小屏：不再固定页高，内容重排 */
+@media screen and (max-width:780px){
+  .sheet{width:100%;height:auto;padding:6mm 5mm}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  h1{font-size:26px}
+  body{font-size:14px}
+  .row{font-size:13px}
+  table{font-size:12px}
+  .lead{font-size:14px}
+  .sub{font-size:13px}
+  .bb{font-size:13px}
+}
+
+@page{size:A4;margin:0}
+/* 末尾强制：标题/强调一律黑体常规字重，禁止伪粗（伪粗会生成 Type3 图形字体，部分阅读器显示方框） */
+h1,.bt,.sech .t,th,td.b,b,strong,.row b,.kick p{font-family:"SimHei","STHeiti",sans-serif!important;font-weight:400!important;letter-spacing:.01em}
+h1{letter-spacing:.06em!important}

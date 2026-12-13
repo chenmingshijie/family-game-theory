@@ -3,173 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-04 我家现在是什么结构 · 家庭博弈学丛书</title>
-<style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#8A8E92;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F; --blue2:#3B6FB6;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:760px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
-  h1{font-family:var(--hei);font-size:clamp(23px,5.6vw,31px);line-height:1.32;
-     margin-top:10px;font-weight:700}
-  .sub{font-family:var(--hei);font-size:14px;color:#4A4C4E;margin-top:8px;line-height:1.7}
-  .sub b{color:var(--ink);font-weight:700}
-
-  .banner{margin-top:16px;background:#FBEDEE;border-left:4px solid #D98B8B;padding:12px 14px;
-          font-family:var(--hei);font-size:13.5px;line-height:1.7}
-  .banner b{color:var(--red)}
-
-  .q{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px}
-  .qh{display:flex;align-items:baseline;gap:10px}
-  .qn{font-family:var(--hei);font-size:15px;font-weight:700;color:var(--blue2);white-space:nowrap}
-  .qt{font-size:16px;font-weight:700}
-  .qnote{font-family:var(--hei);font-size:13px;color:#76797C;margin-top:6px;line-height:1.6}
-
-  .chk{font-family:var(--hei);font-size:14px;line-height:2.05;margin-top:6px}
-  .chk .i{color:var(--grey2);font-style:normal}
-  .chk .nw{white-space:nowrap}
-  .blank{display:inline-block;min-width:60px;border-bottom:1px solid #B9B7AF;height:20px;
-         margin:0 4px;vertical-align:-4px}
-
-  .tr{display:flex;gap:8px;margin-top:8px;align-items:flex-start}
-  .tr .no{flex:0 0 18px;font-family:var(--hei);font-size:13px;color:var(--grey2);padding-top:2px}
-  .tr .tx{flex:1 1 auto;font-family:var(--hei);font-size:14px;line-height:1.95}
-
-  .concl{margin-top:12px;background:#F4F3EE;border-radius:4px;padding:10px 12px;
-         font-family:var(--hei);font-size:13.5px;line-height:1.9}
-  .concl b{color:var(--blue)}
-
-  .cols{display:flex;gap:14px;margin-top:14px}
-  .cols > div{flex:1 1 0;min-width:0}
-  .cols .q{margin-top:0;height:100%}
-
-  .draw{margin-top:14px;border:1px dashed #B9B7AF;border-radius:8px;min-height:230px;
-        position:relative;background:#FAFAF7}
-  .dh{position:absolute;top:12px;left:14px;font-family:var(--hei);font-size:12.5px;color:var(--grey2)}
-  .ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-       min-width:74px;height:42px;border:1px solid #C9C7BF;border-radius:6px;background:#fff;
-       display:flex;align-items:center;justify-content:center;font-size:14px;color:#5A6066}
-  .legend{position:absolute;bottom:10px;right:14px;font-family:var(--hei);font-size:12px;color:var(--grey2)}
-  .legend s{text-decoration:none;border-bottom:1px solid #6B7280}
-  .legend em{font-style:normal;border-bottom:1px dashed #6B7280}
-
-  .judge{margin-top:14px;background:#EEF3FD;border-radius:6px;padding:14px 16px}
-  .jt{font-size:16px;font-weight:700;line-height:1.6}
-  .jd{font-family:var(--hei);font-size:13px;color:#4A5666;margin-top:6px;line-height:1.75}
-  .jd b{color:var(--blue)}
-
-  .next{margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
-  .nt{font-family:var(--hei);font-size:14px;font-weight:700}
-  .nd{font-family:var(--hei);font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:8px}
-  .nd b{color:var(--blue)}
-
-  .warn{margin-top:16px;font-family:var(--hei);font-size:12.5px;color:var(--grey);line-height:1.75}
-  .warn b{color:var(--red)}
-
-  .foot{margin-top:22px;padding-top:12px;border-top:1px solid #E4E3DD;
-        font-family:var(--hei);font-size:11px;color:var(--grey2);line-height:1.7;
-        display:flex;justify-content:space-between;gap:12px}
-  nav{max-width:760px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media (max-width:600px){
-    .cols{flex-direction:column;gap:14px}
-    .foot{flex-direction:column;gap:4px}
-  }
-  @media print{
-    body{background:#fff;padding:0;font-size:10pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:11mm 16mm}
-    nav{display:none}
-    @page{size:A4;margin:0}
-  }
-</style>
+<title>AI-04 四问一图 · 家庭博弈学丛书</title>
+<link rel="stylesheet" href="_card.css">
+<style>.canvas{border:.7pt solid var(--line);background:var(--card);height:76mm;margin-top:2.4mm}</style>
 </head>
 <body>
-<main class="card">
+<div class="sheet">
 
-  <div class="kicker">家庭博弈学丛书 · AI-04 家庭结构卡</div>
-  <h1>我家现在是什么结构</h1>
-  <div class="sub">四问一图，十分钟。只给你自己看——不出分数，不给孩子看，也不用来跟谁对质。<br>
-    填完你会知道一件事：<b>为什么那些听起来对的话，在你家不管用。</b></div>
+  <div class="eyebrow">
+    <div>家庭博弈学丛书 01　《AI时代的家庭博弈》　附录一 · 工具卡</div>
+    <div><b>AI-04</b></div>
+  </div>
 
-  <div class="banner">答第 2 问时，如果答案是“<b>有</b>”，<b>请停在这里，不要往下填</b>——先做安全预案（书附录 D）。这一型不该用行动包，顺序比方法重要。</div>
+  <div class="head">
+    <div class="cardno">家 庭 结 构 卡</div>
+    <h1>四问一图</h1>
+    <div class="sub">只画你自己这一半　·　十分钟　·　不给你打分，也不给孩子打分</div>
+    <div class="lead">填完你只会知道一件事：<em>为什么那些听起来都对的话，在你家不管用。</em></div>
+  </div>
 
-  <section class="q">
-    <div class="qh"><span class="qn">问 1</span><span class="qt">谁在给</span></div>
-    <div class="qnote">先勾“给的人”，再把三条通道各填一行。看不清的那条，才是主通道。</div>
-    <div class="chk">给的人（可多选）：<span class="i">□</span> 家长1　<span class="i">□</span> 家长2　<span class="i">□</span> 祖辈　<span class="i">□</span> 其他家长　<span class="i">□</span> 亲戚朋友　<span class="i nw">□ 平台、转账、代付</span></div>
+  <div class="g2" style="margin-top:3mm">
 
-    <div class="tr"><div class="no">①</div><div class="tx">日常给（零花、饭钱）：每月约<span class="blank"></span>元　｜　我清楚吗：<span class="i">清楚 / 大概 / 不清楚</span></div></div>
-    <div class="tr"><div class="no">②</div><div class="tx">临时给（红包、转账、代付、礼物折现）：一年约<span class="blank"></span>次　｜　事先会说吗：<span class="i">都会 / 有时 / 从不</span></div></div>
-    <div class="tr"><div class="no">③</div><div class="tx">承诺给（“以后这房子是你的”“考好了给你买”）：<span class="i">有 / 没有</span>　｜　谁说过：<span class="blank" style="min-width:80px"></span></div></div>
-
-    <div class="concl">三条通道里，<b>我说了不算</b>的有 <b><span class="blank" style="min-width:38px"></span></b> 条。　同一件事，家里两个人给的说法一样吗：<span class="i">一样 / 不一样</span></div>
-  </section>
-
-  <section class="q">
-    <div class="qh"><span class="qn">问 2</span><span class="qt">有没有筹码</span></div>
-    <div class="qnote">两问只要有一个“有”，就按红线处理，不进入方法选择。</div>
-    <div class="chk">① 他用过“不答应就……”，或用伤害自己（撞头、划手、绝食、离家、说不想活）来换东西、换原谅吗？　<span class="i">有过 / 没有</span><br>
-      ② 你有没有因为怕出事，放弃过本来要守的规矩？　<span class="i">有过 / 没有</span></div>
-  </section>
-
-  <div class="cols">
-    <div class="q">
-      <div class="qh"><span class="qn">问 3</span><span class="qt">能扛多大</span></div>
-      <div class="chk">① 上一次他闹，最后是：<br><span class="i">守住了 / 让了 / 记不清</span><br>
-        ② 让了之后，下一次更难了吗：<br><span class="i">是 / 不是 / 没试过</span></div>
-      <div class="qnote">这决定你现在能不能上规则。答“让了＋是”，先别上。</div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">问 1　谁在给　<span class="shint" style="display:inline">把通道填出来</span></div>
+      <div class="bb">先勾给的人：□家长　□祖辈　□亲戚朋友　□平台转账　□代付</div>
+      <table>
+        <tr><th style="width:30%">通道</th><th style="width:17%">多少</th><th style="width:27%">事先说过吗</th><th>我说了算吗</th></tr>
+        <tr><td class="b">日常 · 零花饭钱</td><td>＿元/月</td><td>□说过 □没说</td><td>□算 □不算</td></tr>
+        <tr><td class="b">临时 · 红包代买</td><td>＿次/年</td><td>□说过 □没说</td><td>□算 □不算</td></tr>
+        <tr><td class="b">承诺 · 房子奖励</td><td>＿＿＿</td><td>□说过 □没说</td><td>□算 □不算</td></tr>
+      </table>
+      <div class="shint">要能回答一句：三条通道里，我说了不算的有 ＿＿ 条。</div>
     </div>
-    <div class="q">
-      <div class="qh"><span class="qn">问 4</span><span class="qt">自己守不守</span></div>
-      <div class="chk">① 破例时有没有人记下来、事后回头看过：<span class="i">有 / 没有</span><br>
-        ② 破了的规定能不能改回去：<span class="i">能 / 基本回不去</span></div>
-      <div class="qnote">这一问只管一件事：你说的算不算数。不算数，方法都是白给。</div>
+
+    <div class="box alert" style="margin-top:0">
+      <div class="bt">问 2　有没有筹码　<span class="shint" style="display:inline">先查安全 · 必答</span></div>
+      <div class="bb">他有没有用“你不答应就……”，或者用伤害自己，来换东西、换原谅？<br>□ 有　　□ 没有</div>
+      <div class="bb">你有没有因为怕出事，放掉过本该守的规矩？<br>□ 有　　□ 没有</div>
+      <div class="bb" style="margin-top:1.6mm;color:var(--red)"><b>只要有一个“有”，先停下，别往下填。</b>那就不是教育问题，要先走安全预案（第五章）。</div>
     </div>
+
+    <div class="box" style="margin-top:0">
+      <div class="bt">问 3　能扛多大　<span class="shint" style="display:inline">能不能上规则</span></div>
+      <div class="bb">上一次他闹，最后是守住了，还是让了？　□ 守住　□ 让了</div>
+      <div class="bb">让了之后，下一次更难了吗？　□ 是　□ 不是</div>
+      <div class="bb">一直想立、却没立成的那一条，写一句：</div>
+      <div class="wline"></div>
+      <div class="shint">答案是“让了 ＋ 是”：先别立。立了也守不住，而守不住的规矩，比没有规矩更坏。</div>
+    </div>
+
+    <div class="box" style="margin-top:0">
+      <div class="bt">问 4　自己守不守　<span class="shint" style="display:inline">话算不算数</span></div>
+      <div class="bb">你破例的时候，有没有记下来？　□ 记了　□ 没记</div>
+      <div class="bb">事后回头看过没有？　□ 看过　□ 没看过</div>
+      <div class="bb">破了的规定，能不能改回去？　□ 能　□ 不能</div>
+      <div class="shint">这一问只查一件事：<b>你说的话，算不算数。</b></div>
+    </div>
+
   </div>
 
-  <div class="draw">
-    <div class="dh">一图：把孩子写在中间，给的人写在四周，画箭头。</div>
-    <div class="ctr">孩子</div>
-    <div class="legend"><s>实线</s>＝看得见、事先会说　　<em>虚线</em>＝看不见、说不清</div>
+  <div class="sec">
+    <div class="sech"><span class="n">最 后</span><span class="t">把这张图填满</span><span class="r">不用会画图，口子已经给好了</span></div>
+    <div class="canvas">
+      <svg width="100%" height="100%" viewBox="0 0 430 272" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="215" cy="130" r="37" fill="#F2EADB" stroke="#8C4A3F" stroke-width="1.4"/>
+        <text x="215" y="126" text-anchor="middle" font-size="15" fill="#1E1A16" font-family="SimSun">孩子</text>
+        <text x="215" y="143" text-anchor="middle" font-size="7.4" fill="#8C4A3F" font-family="SimSun">写在中间</text>
+        <g fill="none" stroke="#C6B9A4" stroke-width="1" stroke-dasharray="3 3">
+          <rect x="34" y="8" width="112" height="48" rx="2"/>
+          <rect x="284" y="8" width="112" height="48" rx="2"/>
+          <rect x="34" y="196" width="112" height="48" rx="2"/>
+          <rect x="284" y="196" width="112" height="48" rx="2"/>
+          <rect x="157" y="232" width="116" height="36" rx="2"/>
+        </g>
+        <g font-family="SimSun">
+          <text x="42" y="23" font-size="8.4" fill="#8C4A3F">① 祖辈</text>
+          <text x="42" y="36" font-size="7.4" fill="#A99C8C">名字＿＿＿＿＿</text>
+          <text x="42" y="49" font-size="7" fill="#6B6058">□算  □不算  □说不清</text>
+          <text x="292" y="23" font-size="8.4" fill="#8C4A3F">② 另一半</text>
+          <text x="292" y="36" font-size="7.4" fill="#A99C8C">名字＿＿＿＿＿</text>
+          <text x="292" y="49" font-size="7" fill="#6B6058">□算  □不算  □说不清</text>
+          <text x="42" y="211" font-size="8.4" fill="#8C4A3F">③ 亲戚朋友</text>
+          <text x="42" y="224" font-size="7.4" fill="#A99C8C">名字＿＿＿＿＿</text>
+          <text x="42" y="237" font-size="7" fill="#6B6058">□算  □不算  □说不清</text>
+          <text x="292" y="211" font-size="8.4" fill="#8C4A3F">④ 平台 / 代付</text>
+          <text x="292" y="224" font-size="7.4" fill="#A99C8C">名字＿＿＿＿＿</text>
+          <text x="292" y="237" font-size="7" fill="#6B6058">□算  □不算  □说不清</text>
+          <text x="165" y="248" font-size="7.8" fill="#8C4A3F">⑤ 其他／还缺的</text>
+          <text x="165" y="261" font-size="7" fill="#6B6058">＿＿＿＿＿　□算 □不算</text>
+        </g>
+        <g stroke="#B9AC98" stroke-width="1.1" fill="none">
+          <path d="M146,56 L186,99"/><path d="M284,56 L244,99"/>
+          <path d="M146,196 L186,161"/><path d="M284,196 L244,161"/>
+          <path d="M215,232 L215,167"/>
+        </g>
+      </svg>
+    </div>
+    <div class="shint">每条线旁边勾一下“这条道我说了算吗”。再拿笔描线：看得见描实，看不见描虚。数一下：勾了“不算”的有几条——那就是你得先动的那一条道。</div>
   </div>
 
-  <div class="judge">
-    <div class="jt">填完看这一句：让他抬头，需要他从别处挤时间吗？</div>
-    <div class="jd">需要 → 他是<b>顾不上</b>（先腾余量，别谈道理）　｜　不需要 → 他是<b>在出招</b>（先定价，别加码）</div>
+  <div class="kick">
+    <p>你不是管不住他，你是在跟一条自己没看见的道较劲。</p>
+    <div class="why">填完你多半会看见一件你一直知道、但没敢承认的事。看见有两层：一层是被说中，一层是自己撞见。这张卡只能给第一层。</div>
   </div>
-
-  <div class="next">
-    <div class="nt">填完之后，先做这一步（按顺序看，命中第一条就停）</div>
-    <div class="nd">① 问 2 有一项“有过” → <b>停下</b>，先做安全预案（附录 D）。这时候任何“立规矩”都是在加码。<br>
-      ② “我说了不算”≥1 条 → 两周内只做一件事：<b>把那条通道说清</b>（谁在给、给多少、事先说没说）。不要先去改“怎么跟他说话”。<br>
-      ③ 问 4 是“没有记录” → 先记两周：只记<b>破了哪一条、谁让的</b>，不评价。两周后再谈规则。<br>
-      ④ 三条都没落 → 你家现在的问题不是结构，<b>是方法</b>：可以直接挑一个行动包开始。</div>
-  </div>
-
-  <div class="warn"><b>不要</b>拿这张卡给孩子看、给老人填、或在吵架时拿出来。它只有一个用途：让你自己看清这个家现在是什么结构。<b>分型和结论不在这张纸上</b>——那是系统的事，你只需要填事实。</div>
 
   <div class="foot">
-    <span>宸铭视界 · 破壁小海马　2026-12　｜　家庭内部结构自评，非临床心理测评，无法律效力</span>
-    <span>AI-04 ／ 共 1 页</span>
+    <div>宸铭视界 · 破壁小海马　著　｜　与《体系底册（内参版）》T07–T09 同源<br>本卡为家庭内部结构自查工具，不是临床心理测评，无法律效力；凡涉自伤、轻生、离家，先按高危流程处置</div>
+    <div class="r">CC BY-NC-SA 4.0<br>可自行打印，请勿改名删源</div>
   </div>
-</main>
 
-<nav>
-  <a href="ai-03.html">← AI-03 这本账，我算的是哪一笔</a>
-  <a href="ai-05.html">AI-05 五型判定表 →</a>
-</nav>
+</div>
 </body>
 </html>

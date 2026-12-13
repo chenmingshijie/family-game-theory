@@ -4,144 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-08 说错一句话，最坏会怎样 · 家庭博弈学丛书</title>
-<style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#9A9A90;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:640px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .tear{border-top:1px dashed #C9C6BC;margin-bottom:18px}
-
-  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
-
-  h1{font-family:var(--hei);font-size:clamp(23px,5.9vw,31px);line-height:1.32;
-     margin-top:10px;font-weight:700;letter-spacing:.01em}
-  .sub{font-family:var(--hei);font-size:14.5px;color:#4A4C4E;margin-top:8px;line-height:1.65}
-  .sub b{color:var(--red)}
-
-  .sec{margin-top:26px}
-  .qn{font-family:var(--hei);font-size:12px;color:var(--brown);letter-spacing:.1em}
-  .qt{font-size:17px;font-weight:700;margin-top:5px;line-height:1.5}
-  .qh{font-family:var(--hei);font-size:13px;color:var(--grey);margin-top:5px;line-height:1.65}
-
-  .chk{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font-family:var(--hei);font-size:14.5px}
-
-  .lines{margin-top:10px}
-  .lines div{height:44px;border-bottom:1px solid #C9C6BC}
-
-  .two{display:flex;gap:16px;margin-top:10px}
-  .col{flex:1 1 0;min-width:0}
-  .lh{font-family:var(--hei);font-size:12.5px;color:var(--grey);margin-bottom:6px;line-height:1.5}
-  .bl{height:44px;border-bottom:1px solid #C9C6BC}
-
-  .note{margin-top:26px;background:#F4F3EE;border-left:4px solid var(--brown);padding:16px 16px 16px 14px}
-  .note .h{font-family:var(--hei);font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:8px}
-  .note ul{list-style:none}
-  .note li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14.5px;line-height:1.7}
-  .note li::before{content:"—";position:absolute;left:0;color:var(--grey2)}
-  .note b{color:var(--brown)}
-
-  .rule{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:12px}
-  .rule .rt{font-family:var(--hei);font-size:13px;font-weight:700;letter-spacing:.04em}
-  .rule .rb{font-family:var(--hei);font-size:13.5px;line-height:1.8;margin-top:8px;color:var(--ink2)}
-  .rule .rb b{color:var(--red)}
-
-  .foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:12px;
-        border-top:1px solid var(--line2);font-family:var(--hei);font-size:11px;color:var(--grey2)}
-  nav{max-width:640px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media (max-width:430px){
-    .two{flex-direction:column;gap:14px}
-  }
-  @media print{
-    body{background:#fff;padding:0;font-size:9pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:8mm 11mm}
-    nav{display:none}
-    @page{size:A5;margin:0}
-  }
-</style>
+<link rel="stylesheet" href="_card.css">
 </head>
 <body>
-<main class="card">
-  <div class="tear"></div>
+<div class="sheet">
 
-  <div class="hd">
-    <div class="kicker">家庭博弈学丛书 · 工具卡 AI-08</div>
-    <div class="kicker">V1 · 2026.12</div>
+  <div class="eyebrow">
+    <div>家庭博弈学丛书 01　《AI时代的家庭博弈》　附录一 · 工具卡</div>
+    <div><b>AI-08</b></div>
   </div>
 
-  <h1>说错一句话，最坏会怎样</h1>
-  <div class="sub">这张卡量的不是孩子的胆子，是<b>这个家给真话定的价</b>。三问，十分钟。</div>
-
-  <section class="sec">
-    <div class="qn">① 最坏落到哪儿</div>
-    <div class="qt">他要是把那句实话说出来，最坏的那一步是什么</div>
-    <div class="qh">别写“我会生气”。写具体：丢钱／丢面子／丢位置／丢关系。</div>
-    <div class="lines"><div></div><div></div><div></div></div>
-  </section>
-
-  <section class="sec">
-    <div class="qn">② 这个价，他付得起吗</div>
-    <div class="qt">说出来之后，他还能不能回到原来的位置</div>
-    <div class="qh">三格选一。选第三格的，问题不在他，在定价。</div>
-    <div class="chk">
-      <span>□ 付得起——说了还回得来</span>
-      <span>□ 勉强——说一次要想三天</span>
-      <span>□ 付不起——干脆不说</span>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="qn">③ 这个价是谁定的</div>
-    <div class="qt">上一次他主动说实话，我做了什么</div>
-    <div class="qh">左边写嘴上说的，右边写实际收的。真正算数的是右边。</div>
-    <div class="two">
-      <div class="col">
-        <div class="lh">我嘴上说的</div>
-        <div class="bl"></div>
-      </div>
-      <div class="col">
-        <div class="lh">我实际收的（脸色／追问／翻旧账）</div>
-        <div class="bl"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="note">
-    <div class="h">三问答完，只看一行</div>
-    <ul>
-      <li>第①格写不出具体损失：他也在撒谎，但那不是怕，是<b>习惯</b>。</li>
-      <li>第②格落在“勉强／付不起”：先降价，再谈诚实——顺序反了，怎么说都没用。</li>
-    </ul>
+  <div class="head">
+    <div class="cardno">真 话 的 价 卡</div>
+    <h1>说错一句话，最坏会怎样</h1>
+    <div class="sub">量的不是孩子的胆子，是这个家给真话定的价　·　三问，十分钟</div>
+    <div class="lead">孩子不说实话，多半不是不怕你，是<em>这个价他付不起</em>。</div>
   </div>
 
-  <div class="rule">
-    <div class="rt">一句话带走</div>
-    <div class="rb">孩子不是不肯说实话，是这个家把实话的价钱定得太高。<b>降价的权力一直在你手上，你只是从来没用过。</b></div>
+  <div class="sec">
+    <div class="sech"><span class="n">第 一 问</span><span class="t">他要是说了实话，最坏落到哪儿</span><span class="r">勾，别写“我会生气”</span></div>
+    <div class="rows" style="margin-top:1.4mm">
+      <div class="row"><span class="c">□</span><span>丢钱——零花没了、东西被收</span><span class="c" style="margin-left:auto">□</span><span>丢面子——当众被说、被亲戚知道</span></div>
+      <div class="row"><span class="c">□</span><span>被骂一顿，翻来覆去说很久</span><span class="c" style="margin-left:auto">□</span><span>被翻旧账，这次牵出以前所有事</span></div>
+      <div class="row"><span class="c">□</span><span>失去信任，以后被查、被盯</span><span class="c" style="margin-left:auto">□</span><span>断供——学费、生活费、手机被停</span></div>
+      <div class="row" style="border-bottom:none"><span class="c">□</span><span>被赶出去、被送去别处</span><span class="c" style="margin-left:auto">□</span><span>说不上来——想不出具体会怎样</span></div>
+    </div>
+    <div class="shint">勾“说不上来”的：他也在撒谎，但那多半不是怕，是习惯。习惯要改流程，不是降价。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">第 二 问</span><span class="t">这个价，他付得起吗</span><span class="r">三选一</span></div>
+    <div class="g3" style="margin-top:1.4mm">
+      <div class="box" style="margin-top:0"><div class="bt">□ 付得起</div><div class="bb">说了还回得来，日子照过。</div></div>
+      <div class="box" style="margin-top:0"><div class="bt">□ 勉强</div><div class="bb">说一次，要想三天；下次能不说就不说。</div></div>
+      <div class="box alert" style="margin-top:0"><div class="bt">□ 付不起</div><div class="bb">干脆不说，编一个更省事的。</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">第 三 问</span><span class="t">这个价，是谁定的</span><span class="r">嘴上说的不算，看实际收的</span></div>
+    <div class="shint" style="margin-top:1.2mm">上一次他主动说了实话（或半句实话），我实际做了什么——勾，别勾“我应该做的”：</div>
+    <div class="rows" style="margin-top:1mm">
+      <div class="row"><span class="c">□</span><span>脸沉下来，没说话</span><span class="c" style="margin-left:auto">□</span><span>追问到底：还有没有别的</span></div>
+      <div class="row"><span class="c">□</span><span>说着“没事”，过两天又提</span><span class="c" style="margin-left:auto">□</span><span>当场讲了一通道理</span></div>
+      <div class="row" style="border-bottom:none"><span class="c">□</span><span>当众说、说给别人听</span><span class="c" style="margin-left:auto">□</span><span>没接住，转身就走了</span></div>
+    </div>
+    <div class="shint">勾中哪一条，哪一条就是他学会的“说实话的价钱”。他照着这个价在算。</div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">判 定</span><span class="t">先降价，再谈诚实</span></div>
+    <table>
+      <tr><th style="width:34%">你的结果</th><th style="width:28%">问题在哪儿</th><th>顺序</th></tr>
+      <tr><td class="b">第一问勾“说不上来”</td><td>不是怕，是习惯</td><td>先给他一条“说了不会更糟”的路，别先追细节。</td></tr>
+      <tr><td class="b">第二问勉强／付不起</td><td>价定太高</td><td>先降价，再谈诚实。顺序反了，怎么说都没用。</td></tr>
+      <tr><td class="b">第三问勾了三条以上</td><td>你每次都在加价</td><td>下次他说实话，你只做一件事：不评价，先听完。</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">降 价</span><span class="t">今天只说这一句</span><span class="r">说完照做，别加“但是”</span></div>
+    <div class="wline"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sech"><span class="n">三 句 话</span><span class="t">降价的话，照抄就能用</span><span class="r">后半句别加“但是”</span></div>
+    <table>
+      <tr><th style="width:26%">他的情况</th><th>你可以说的那一句</th></tr>
+      <tr><td class="b">他刚说了实话</td><td>“我听到了。我先不评价，也不追问。你想说的时候再说。”</td></tr>
+      <tr><td class="b">他瞒着，被你发现了</td><td>“这次我只处理这一件事，不翻以前的。”</td></tr>
+      <tr><td class="b">他在试探你会不会炸</td><td>“你现在跟我说，比我从别人那儿听到好。”</td></tr>
+    </table>
+    <div class="shint">三句的共同点：先把“说完之后的代价”降到零。价没降，说得多好听都没用——他算的是后半句。</div>
+  </div>
+
+  <div class="kick">
+    <p>降价的权力一直在你手上，你只是从来没用过。</p>
+    <div class="why">孩子不是不肯说实话，是这个家把实话的价钱定得太高。价一降，真话就有地方落脚了。</div>
   </div>
 
   <div class="foot">
-    <div>AI-08 ｜ 第一册 · 第 6 章配套</div>
-    <div>十分钟，一次就够</div>
+    <div>宸铭视界 · 破壁小海马　著　｜　与《体系底册（内参版）》T14、T15 同源<br>本卡为家庭内部自查工具，不是临床心理测评，无法律效力；涉自伤、轻生，先按高危流程处置</div>
+    <div class="r">CC BY-NC-SA 4.0<br>可自行打印，请勿改名删源</div>
   </div>
-</main>
 
-<nav>
-  <a href="ai-07.html">← AI-07 方法失灵，卡在哪一格</a>
-  <a href="ai-09.html">AI-09 哪些该分，哪些该让 →</a>
-</nav>
+</div>
 </body>
 </html>

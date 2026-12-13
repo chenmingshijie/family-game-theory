@@ -18,7 +18,7 @@
 
 1. **署名**。任何复制件、改编件、衍生件保留：
    > 宸铭视界 · 破壁小海马　《家庭博弈学 · 十张工具卡》
-   > https://github.com/REPLACE_ORG/family-game-theory
+   > https://github.com/chenmingshijie/family-game-theory
    不得暗示作者为你或你的机构背书。
 2. **非商业**。不得用于直接或间接获利。
 3. **相同方式共享**。改动后对外发布，须用同一协议开放。

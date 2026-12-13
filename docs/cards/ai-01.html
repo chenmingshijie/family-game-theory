@@ -3,148 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-01 你今天最疼的是哪一处 · 家庭博弈学丛书</title>
+<title>AI-01 你今天最疼的是哪一处 · 家庭博弈学</title>
+<meta name="description" content="AI-01 你今天最疼的是哪一处：十二句话分四组，只圈一句。不知道从哪开始，从这张。">
 <style>
-  :root{
-    --ink:#1A1B1C; --ink2:#2B2D2F; --grey:#6B7280; --grey2:#9A9A90;
-    --red:#A83B3B; --brown:#8A5423; --blue:#1B4B8F;
-    --line:#E4DBC7; --line2:#F0E8D9; --bg:#F7F1E3; --paper:#FFFDF8;
-    --song:"Songti SC","SimSun","Source Han Serif SC",serif;
-    --hei:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);font-family:var(--song);color:var(--ink);line-height:1.75;
-       padding:22px 14px 36px;font-size:15px}
-  .card{background:var(--paper);max-width:640px;margin:0 auto;padding:26px 22px 18px;
-        border:1px solid #E4E0D5;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.05)}
-
-  .tear{border-top:1px dashed #C9C6BC;margin-bottom:18px}
-
-  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .kicker{font-family:var(--hei);font-size:11.5px;letter-spacing:.08em;color:var(--grey)}
-
-  h1{font-family:var(--hei);font-size:clamp(24px,6.2vw,32px);line-height:1.32;
-     margin-top:10px;font-weight:700;letter-spacing:.01em}
-  .sub{font-family:var(--hei);font-size:14.5px;color:#4A4C4E;margin-top:8px;line-height:1.65}
-  .sub b{color:var(--red)}
-  .sub2{font-family:var(--hei);font-size:12.5px;color:#8A8A80;margin-top:6px}
-
-  .sec{margin-top:26px}
-  .qn{font-family:var(--hei);font-size:12px;color:var(--brown);letter-spacing:.1em}
-  .qh{font-family:var(--hei);font-size:13px;color:var(--grey);margin-top:5px;line-height:1.6}
-
-  .gate{margin-top:14px}
-  .g-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;
-         padding:11px 0;border-bottom:1px solid var(--line2);font-family:var(--hei);font-size:14.5px}
-  .g-r{font-size:12.5px;font-weight:700;color:var(--brown);white-space:nowrap}
-  .hint{font-family:var(--hei);font-size:13px;color:var(--grey);margin-top:14px;line-height:1.6}
-
-  .pick{margin-top:14px}
-  .p-row{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;
-         padding:10px 0;border-bottom:1px solid var(--line2)}
-  .p-n{font-family:var(--hei);font-size:12px;color:var(--brown);text-align:right}
-  .p-t{font-size:15px;line-height:1.65}
-  .p-r{font-family:var(--hei);font-size:12.5px;font-weight:700;color:var(--red);white-space:nowrap}
-
-  .note{margin-top:24px;background:#F4F3EE;border-left:4px solid var(--brown);padding:16px 16px 16px 14px}
-  .note .h{font-family:var(--hei);font-size:17px;line-height:1.5;font-weight:700;margin-bottom:8px}
-  .note .b{font-family:var(--hei);font-size:13.5px;line-height:1.75;color:var(--ink2)}
-
-  .rule{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:12px}
-  .rule .rt{font-family:var(--hei);font-size:13px;font-weight:700;letter-spacing:.04em}
-  .rule .rb{font-family:var(--hei);font-size:13px;line-height:1.85;margin-top:8px;color:#7A7A70}
-
-  .foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:12px;
-        border-top:1px solid var(--line2);font-family:var(--hei);font-size:11px;color:var(--grey2)}
-  nav{max-width:640px;margin:14px auto 0;display:flex;justify-content:space-between;
-      font-family:var(--hei);font-size:12.5px}
-  nav a{color:#7A7A70;text-decoration:none;padding:6px 2px}
-  nav a:hover{color:var(--red)}
-
-  @media (max-width:430px){
-    .p-row{grid-template-columns:20px 1fr;row-gap:5px}
-    .p-n{grid-column:1;grid-row:1;align-self:start}
-    .p-t{grid-column:2;grid-row:1}
-    .p-r{grid-column:2;grid-row:2;justify-self:start;font-size:11.5px;background:#FBEDEE;
-         border-radius:3px;padding:1px 8px;line-height:1.65}
-    .g-row{grid-template-columns:1fr;row-gap:5px}
-    .g-r{justify-self:start;font-size:11.5px;background:#FCF2EA;color:var(--brown);
-         border-radius:3px;padding:1px 8px;line-height:1.65}
-  }
-  @media print{
-    body{background:#fff;padding:0;font-size:9pt}
-    .card{max-width:none;border:none;box-shadow:none;border-radius:0;padding:8mm 11mm}
-    nav{display:none}
-    @page{size:A5;margin:0}
-  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#FBFBF9;color:#1E1A16;
+       font-family:"SimSun","STSong",serif;font-size:16px;line-height:1.85}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 18px 48px}
+  a{color:#7A2A22}
+  .top{font-size:13px;color:#8a8078;margin:0 0 18px}
+  .kicker{font-size:12px;letter-spacing:.12em;color:#8a8078;margin:0 0 6px}
+  h1{font-family:"SimHei","STHeiti",sans-serif;font-weight:normal;
+      font-size:28px;line-height:1.35;margin:0 0 10px}
+  .one{font-size:15px;color:#4a423c;margin:0 0 18px}
+  .shot{display:block;width:100%;height:auto;border:1px solid #E5E2DA;border-radius:4px;background:#fff}
+  .hint{font-size:13px;color:#8a8078;margin:8px 0 0}
+  .btn{display:block;text-align:center;background:#7A2A22;color:#FBFBF9;
+        text-decoration:none;padding:15px 10px;border-radius:6px;margin:22px 0 10px;
+        font-family:"SimHei","STHeiti",sans-serif;font-size:16px}
+  .btn2{display:block;text-align:center;border:1px solid #CFC3AF;color:#4a423c;
+         text-decoration:none;padding:13px 10px;border-radius:6px;margin:0 0 18px;font-size:15px}
+  hr{border:none;border-top:1px solid #E5E2DA;margin:26px 0 16px}
+  .foot{font-size:13px;color:#8a8078;line-height:1.9}
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="tear"></div>
-
-  <div class="hd">
-    <div class="kicker">家庭博弈学丛书 · 工具卡 AI-01</div>
-    <div class="kicker">第一册 · 全书的入口</div>
-  </div>
-
+<div class="wrap">
+  <p class="top"><a href="../cards.html">← 十张纸</a></p>
+  <p class="kicker">AI-01　·　入口卡</p>
   <h1>你今天最疼的是哪一处</h1>
-  <div class="sub">十一句话，找到最像你家今晚的那一句。<b>只看一句，别逐条比。</b></div>
-  <div class="sub2">十一句对十张卡，有两句通向同一张——你没走错。</div>
+  <p class="one">十二句话分四组，只圈一句。不知道从哪开始，从这张。</p>
 
-  <section class="sec">
-    <div class="qn">① 先过三道闸门</div>
-    <div class="qh">任何一条是“是”，先别挑卡。</div>
-    <div class="gate">
-      <div class="g-row"><div>□ 有人说过“我不活了”，或用伤害自己换东西</div><div class="g-r">AI-05 的 S1</div></div>
-      <div class="g-row"><div>□ 我因为怕出事，放掉过本该守的规矩</div><div class="g-r">AI-05 的 S1</div></div>
-      <div class="g-row"><div>□ 同一件事，我和另一半说法不一样</div><div class="g-r">AI-05 的 S2c</div></div>
-    </div>
-    <div class="hint">三道都“否”，再往下挑。闸门不在，选得再准也是白费。</div>
-  </section>
+  <a href="../../01_工具卡/AI-01_你今天最疼的是哪一处_A4.png"><img class="shot" src="thumbs/AI-01.png" alt="AI-01 你今天最疼的是哪一处"></a>
+  <p class="hint">点图看原大。手机上字会小，这是打印用的卡，A4 印出来字才够大。</p>
 
-  <section class="sec">
-    <div class="qn">② 找到你今晚最疼的那一处</div>
-    <div class="qh">扫一眼，找到最像的那句。哪句让你“心里一沉”，就是那句。</div>
-    <div class="pick">
-      <div class="p-row"><div class="p-n">1</div><div class="p-t">我一开口，他就顶；我说十句，他当我们没说话</div><div class="p-r">AI-04 → AI-05</div></div>
-      <div class="p-row"><div class="p-n">2</div><div class="p-t">表面吵的是别的事，其实就是钱、时间</div><div class="p-r">AI-09 → AI-03</div></div>
-      <div class="p-row"><div class="p-n">3</div><div class="p-t">规矩立了三天就废，又回到老样子</div><div class="p-r">AI-06</div></div>
-      <div class="p-row"><div class="p-n">4</div><div class="p-t">我说了后果，可没人真当回事</div><div class="p-r">AI-07</div></div>
-      <div class="p-row"><div class="p-n">5</div><div class="p-t">他一闹我就慌，一让，下次更难</div><div class="p-r">AI-04 ③</div></div>
-      <div class="p-row"><div class="p-n">6</div><div class="p-t">我很怕他出事，所以什么都不敢坚持</div><div class="p-r">AI-05 S1＋AI-08</div></div>
-      <div class="p-row"><div class="p-n">7</div><div class="p-t">他撒谎，我看得出，他就是不说实话</div><div class="p-r">AI-08</div></div>
-      <div class="p-row"><div class="p-n">8</div><div class="p-t">我累了，不是气，是没劲</div><div class="p-r">AI-05 S3</div></div>
-      <div class="p-row"><div class="p-n">9</div><div class="p-t">老人掺和，我一转身，规矩就失效</div><div class="p-r">AI-05 S2a</div></div>
-      <div class="p-row"><div class="p-n">10</div><div class="p-t">不知道要管他到哪一年，什么时候该松手</div><div class="p-r">AI-02</div></div>
-      <div class="p-row"><div class="p-n">11</div><div class="p-t">想立个章程，不知道从哪儿立</div><div class="p-r">AI-10</div></div>
-    </div>
-  </section>
+  <a class="btn" href="../../01_工具卡/AI-01_你今天最疼的是哪一处_A4.pdf">下载 / 打印 A4（PDF）</a>
+  <a class="btn2" href="../../01_工具卡/HTML源/ai-01.html">在电脑上看网页版</a>
 
-  <section class="sec">
-    <div class="qn">③ 挑完，只看这一行</div>
-    <div class="note">
-      <div class="h">挑一张，做两周，别换。</div>
-      <div class="b">两周后回到这张：如果“最疼的那一处”变了，说明上一张起作用了。一次只挑一张——贪多的人，一套卡都不了了之。</div>
-    </div>
-  </section>
+  <p class="hint">按 A4 原大打印，别缩印——缩了，勾选框就写不进去了。</p>
 
-  <div class="rule">
-    <div class="rt">两句提醒</div>
-    <div class="rb">一，别拿这张卡给孩子看、给老人填。它只帮你认清自己这一侧的处境，然后选一个最小的动作。<br>
-      二，导航不准是正常的。选的那张不对路，做两天会自己露馅——到时候别硬撑，回来重挑。</div>
-  </div>
-
-  <div class="foot">
-    <div>AI-01 ｜ 第一册 · 全书的入口</div>
-    <div>一次只挑一张</div>
-  </div>
-</main>
-
-<nav>
-  <a href="../cards.html">← 全部十张</a>
-  <a href="ai-02.html">AI-02 我打算管到哪一年 →</a>
-</nav>
+  <hr>
+  <p class="foot">宸铭视界 · 破壁小海马　｜　CC BY-NC-SA 4.0：可打印、可转发，须署名、非商业、同样方式共享。<br>
+  <a href="../cards.html">← 回到十张纸</a>　｜　<a href="../index.html">首页</a></p>
+</div>
 </body>
 </html>
