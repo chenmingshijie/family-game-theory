@@ -14,17 +14,17 @@
 
 > **两处都能下，内容一致**
 >
-> · GitHub：https://github.com/chenmingshijie/family-game-theory
-> · Gitee：https://gitee.com/chenmingshijie/family-game-theory
+> - GitHub：https://github.com/chenmingshijie/family-game-theory
+> - Gitee：https://gitee.com/chenmingshijie/family-game-theory
 >
 > **整包下载**（十张卡＋合集＋书稿节选，一次拿全）
 >
-> · GitHub Releases：https://github.com/chenmingshijie/family-game-theory/releases
-> · Gitee 发行版：https://gitee.com/chenmingshijie/family-game-theory/releases
+> - GitHub Releases：https://github.com/chenmingshijie/family-game-theory/releases
+> - Gitee 发行版：https://gitee.com/chenmingshijie/family-game-theory/releases
 >
 > 配套另一条线：**家庭 AI 素养形成路线图**（四站结构，11 张工具卡）
-> · GitHub：https://github.com/chenmingshijie/family-ai-literacy
-> · Gitee：https://gitee.com/chenmingshijie/family-ai-literacy
+> - GitHub：https://github.com/chenmingshijie/family-ai-literacy
+> - Gitee：https://gitee.com/chenmingshijie/family-ai-literacy
 
 **English summary** ｜ Family Game Theory for Parents — 10 printable conversation cards (A4, PDF) on what actually happens around a family table: who holds a veto, which rule survives, how far a parent should manage, and what to hand over. Plus an open web edition and a free chapter sample. No scoring, no ranking, no promises. License: CC BY-NC-SA 4.0.
 
