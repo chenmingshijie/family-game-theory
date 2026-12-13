@@ -1,5 +1,7 @@
 # NOTICE · 我们不做的事
 
+> 这一页有站点版（更适合转发）：https://chenmingshijie.github.io/family-game-theory/docs/notice.html
+
 这份清单是整个项目最值钱的一页。它不是姿态，是**筛子**：把不该进来的人挡在外面，把该留下的人留下来。
 
 七条，逐条都当真。凡与本清单冲突的商业合作，一律不做，钱再多也不做。
