@@ -10,13 +10,21 @@
 
 作者：**宸铭视界 · 破壁小海马**　｜　2026-12　｜　CC BY-NC-SA 4.0
 
+**免费**：不用注册、不用留手机号、没有付费墙。十张卡、两段书稿、整个站点，下载即用、打印即用。只要求三件事——保留署名、不商用、改过的同样方式共享。
+
 > **两处都能下，内容一致**
 >
 > · GitHub：https://github.com/chenmingshijie/family-game-theory
 > · Gitee：https://gitee.com/chenmingshijie/family-game-theory
 >
+> **整包下载**（十张卡＋合集＋书稿节选，一次拿全）
+>
+> · GitHub Releases：https://github.com/chenmingshijie/family-game-theory/releases
+> · Gitee 发行版：https://gitee.com/chenmingshijie/family-game-theory/releases
+>
 > 配套另一条线：**家庭 AI 素养形成路线图**（四站结构，11 张工具卡）
-> GitHub：https://github.com/chenmingshijie/family-ai-literacy　｜　Gitee：https://gitee.com/chenmingshijie/family-ai-literacy
+> · GitHub：https://github.com/chenmingshijie/family-ai-literacy
+> · Gitee：https://gitee.com/chenmingshijie/family-ai-literacy
 
 **English summary** ｜ Family Game Theory for Parents — 10 printable conversation cards (A4, PDF) on what actually happens around a family table: who holds a veto, which rule survives, how far a parent should manage, and what to hand over. Plus an open web edition and a free chapter sample. No scoring, no ranking, no promises. License: CC BY-NC-SA 4.0.
 
@@ -49,6 +57,13 @@
 **问 4　自己守不守。** 你破例的时候记没记，回头看没看？→ 这一问只查一件事：你说的话，算不算数。
 
 > 你不是管不住他，你是在跟一条自己没看见的道较劲。
+
+## 这本书，和这个仓
+
+- 这个仓对应**一册书**：01 册《AI 时代的家庭博弈》（副题《不再较劲：一个家长的自我松绑》），配套十张对话卡。
+- 规矩是**一本书一个仓、一套服务一个仓**：仓名用主题（`family-game-theory`），不写书名——书名可能改，仓名和地址不能改，改一次全网链接全断。
+- **书稿不进仓**：仓里只有前言·导读·引子和第一章（12 页），用来先看笔法、判断值不值得读。全文在出版流程里，不在这里。
+- 另一条线（家庭 AI 素养）是**另一个仓**，不混在一起：https://github.com/chenmingshijie/family-ai-literacy
 
 ## 仓库里有什么
 
