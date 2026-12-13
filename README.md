@@ -58,7 +58,8 @@
 docs/          在线站点（GitHub Pages）：首页 / 十张纸 / 怎么开始 / 常见问题
 ```
 
-站点：https://chenmingshijie.github.io/family-game-theory/
+站点在仓库的 `docs/` 里：下载后双击 `docs/index.html` 就能看，不需要服务器。
+（GitHub Pages 暂未启用，所以没有网址；要开的话在仓库 Settings → Pages 选 main / docs。）
 
 ## 怎么用
 
