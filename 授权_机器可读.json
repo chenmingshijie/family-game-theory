@@ -12,6 +12,13 @@
     "deed_url_zh": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
     "plain_language_zh": "中文授权说明.md"
   },
+  "excluded_from_license": {
+    "item": "书稿正文（含 02_书稿节选/ 内试读部分）",
+    "status": "著作权全部保留，不在 CC BY-NC-SA 4.0 授权范围内",
+    "reason": "为后续正式出版保留全部权利",
+    "allowed": ["原文转发", "引用并署名"],
+    "not_allowed": ["改编", "演绎", "拆分重排", "用于商业用途"]
+  },
   "permissions": [
     "复制与分发（整包或单张，线上或打印）",
     "修改、改编、重新编排",
@@ -53,7 +60,7 @@
     "governing_law": "中华人民共和国法律",
     "dispute": "先协商；不成的，提交授权方住所地（深圳市）有管辖权的人民法院",
     "contact": {
-      "channel": "微信公众号「宸铭视界」（微信号 chenmingshijie）后台留言",
+      "channel": "微信公众号「宸铭视界」后台留言",
       "required_info": ["谁用", "用在哪", "多少人", "收不收费", "用多久"]
     }
   },
