@@ -104,6 +104,7 @@ docs/          在线站点（GitHub Pages）：首页 / 十张纸 / 怎么开�
 ## 授权
 
 - 工具卡、PDF、站点页面：**CC BY-NC-SA 4.0**。法律文本见 [LICENSE](LICENSE)（官方全文），中文说明见 [中文授权说明.md](中文授权说明.md)。
+- 站点与版面的 HTML / CSS / JS 源文件：**MIT**，见 [LICENSE-CODE](LICENSE-CODE)。内容（文字、版面、图、PDF）仍按 CC BY-NC-SA 4.0，MIT 不适用于内容。
 - **书稿正文不在授权范围内**：包括仓内 `02_书稿节选/` 的试读部分，著作权全部保留。可以原文转发、可以引用，但**不得改编、不得演绎**，以便后续正式出版。
 - 可自由打印、转发、在家长会与课堂上使用；**必须保留署名「破壁小海马」**，须非商业、同样方式共享。
 - 口径：**个人作品，非商业授权；机构使用另行授权。**
@@ -119,6 +120,7 @@ docs/          在线站点（GitHub Pages）：首页 / 十张纸 / 怎么开�
 | --- | --- |
 | [LICENSE](LICENSE) | CC BY-NC-SA 4.0 官方 legalcode 英文全文，**法律文本以此为准** |
 | [中文授权说明.md](中文授权说明.md) | 中文摘要、边界、SA 豁免与违约条款 |
+| [LICENSE-CODE](LICENSE-CODE) | 站点与版面源码的 MIT 授权 |
 | [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) | 商业授权条款草案（议价模板，未签署不生效） |
 | [授权_机器可读.json](授权_机器可读.json) | 结构化授权，给程序或 AI 直接读 |
 | [CITATION.cff](CITATION.cff) | 引用格式（GitHub 会显示「Cite this repository」） |
