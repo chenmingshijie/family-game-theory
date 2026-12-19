@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFBF9">
+<meta name="robots" content="noindex">
+<title>你今天最疼的是哪一处</title>
+<meta name="description" content="十张 A4 卡，免费下载、自己打印。三道闸门，十一句话，三十秒给你一张卡号。">
+<link rel="stylesheet" href="style.css">
+
+  <link rel="canonical" href="https://chenmingshijie.github.io/family-game-theory/docs/start.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI时代的家庭博弈">
+  <meta property="og:title" content="你今天最疼的是哪一处">
+  <meta property="og:description" content="十张 A4 卡，免费下载、自己打印。三道闸门，十一句话，三十秒给你一张卡号。">
+  <meta property="og:url" content="https://chenmingshijie.github.io/family-game-theory/docs/start.html">
+</head>
+<body>
+
+<div class="topbar" style="max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 22px 0;">
+  <a href="index.html">← AI时代的家庭博弈</a>
+</div>
+
+<!-- 一 · 入口 -->
+<section class="screen on" id="intro">
+  <div class="wrap mid">
+    <p class="kicker">家庭博弈学丛书 02 · 工具卡 AI-01</p>
+    <h1>你今天最疼的是哪一处</h1>
+    <p class="note">十张 A4 卡里的第一张。<span class="strong">免费下载，自己打印。</span></p>
+    <p class="lead">三道闸门，十一句话。<br>三十秒，给你一张卡号。</p>
+    <p class="note">这里不问你孩子怎么样，只问你今晚的处境。<br>不是测评，不打分，不排名，也不留你的任何信息。</p>
+    <button class="btn" onclick="go('gate')">开始</button>
+    <p class="sign">宸铭视界 · 破壁小海马</p>
+  </div>
+</section>
+
+<!-- 二 · 三道闸门 -->
+<section class="screen" id="gate">
+  <div class="wrap">
+    <p class="kicker">第一步</p>
+    <h2>先过三道闸门</h2>
+    <p class="note">任何一条是“是”，先别挑卡。<br>闸门没开，挑得再准也是白挑。</p>
+
+    <div class="gate" data-k="1">
+      <p class="q">有人说“我不活了”，或用伤害自己换东西</p>
+      <p class="hint">不是判断真假，只看有没有出现过。</p>
+      <div class="seg"><button data-v="1">是</button><button data-v="0">否</button></div>
+    </div>
+
+    <div class="gate" data-k="2">
+      <p class="q">我因为怕出事，放掉过本该守的规矩</p>
+      <div class="seg"><button data-v="1">是</button><button data-v="0">否</button></div>
+    </div>
+
+    <div class="gate" data-k="3">
+      <p class="q">同一件事，我和另一半说法不一样</p>
+      <div class="seg"><button data-v="1">是</button><button data-v="0">否</button></div>
+    </div>
+
+    <button class="btn off" id="gateNext" disabled>三道都答完，才往下走</button>
+    <p class="sign"><a href="cards.html">先看看这十张纸</a></p>
+  </div>
+</section>
+
+<!-- 三 A · 闸门 1 或 2 亮了 -->
+<section class="screen" id="s1">
+  <div class="wrap">
+    <p class="kicker danger">闸门亮了</p>
+    <h2>先停下。<br>这一格不看卡。</h2>
+    <p>不管你觉得是真的还是吓你，都按真的处理。<br>这个判断，你验不起。</p>
+    <p class="strong">现在只做三件事：</p>
+    <ol class="acts">
+      <li>去他门口坐着，不用说话。</li>
+      <li>给另一半打电话，让他现在回来。</li>
+      <li>把家里能伤人的东西，先收起来。</li>
+    </ol>
+    <p>然后翻到第五章。</p>
+    <p class="note">稳下来之后，再回来挑卡。卡不会跑。</p>
+    <button class="btn ghost" onclick="go('gate')">← 返回上一步</button>
+  </div>
+</section>
+
+<!-- 三 B · 闸门 3 亮了 -->
+<section class="screen" id="s2c">
+  <div class="wrap">
+    <p class="kicker">闸门亮了</p>
+    <h2>这一格，<br>先别立规矩。</h2>
+    <p>你和另一半，或者老人，对同一件事有两个说法，而且都当着孩子说过。</p>
+    <p>孩子不傻。他知道还有第二个裁判。</p>
+    <p>这时候立任何规矩，都是让一张纸去跟两条道对抗。它一定输，而且输得很快。</p>
+    <p class="strong">先做一件事：跟另一半对齐一条——<br>不是“该不该管”，是“谁去说、什么时候说”。</p>
+    <p class="note">对齐了，再回来挑卡。</p>
+    <button class="btn ghost" onclick="go('gate')">← 返回上一步</button>
+  </div>
+</section>
+
+<!-- 四 · 十一句话 -->
+<section class="screen" id="list">
+  <div class="wrap">
+    <p class="kicker">第二步</p>
+    <h2>找到你今晚最疼的那一处</h2>
+    <p class="note">扫一眼，找那句让你“心里一沉”的话。<br>只选一句。</p>
+
+    <ul class="qlist" id="qlist">
+      <li data-i="0"><span class="num">1</span><span>我一开口，他就顶；我说十句，他当没说话</span></li>
+      <li data-i="1"><span class="num">2</span><span>表面吵的是别的事，其实就是钱、时间</span></li>
+      <li data-i="2"><span class="num">3</span><span>规矩立了三天就废，又回到老样子</span></li>
+      <li data-i="3"><span class="num">4</span><span>我说了后果，可没人当真</span></li>
+      <li data-i="4"><span class="num">5</span><span>他一闹我就慌，一让，下次更难</span></li>
+      <li data-i="5"><span class="num">6</span><span>我很怕他出事，所以什么都不敢坚持</span></li>
+      <li data-i="6"><span class="num">7</span><span>他撒谎，我看得出，他就是不说实话</span></li>
+      <li data-i="7"><span class="num">8</span><span>我累了，不是气，是没劲</span></li>
+      <li data-i="8"><span class="num">9</span><span>老人掺和，我一转身，规矩就失效</span></li>
+      <li data-i="9"><span class="num">10</span><span>不知道要管他到哪一年，什么时候该松手</span></li>
+      <li data-i="10"><span class="num">11</span><span>想立个章程，不知道从哪儿立</span></li>
+    </ul>
+
+    <p class="foot">选错很正常。做两天会自己露馅，到时候回来重挑。</p>
+  </div>
+</section>
+
+<!-- 五 · 结果 -->
+<section class="screen" id="result">
+  <div class="wrap">
+    <p class="kicker">你要的那一张</p>
+    <div class="cards" id="rCards">AI-04</div>
+    <p class="cname" id="rName">四问一图</p>
+    <p id="rBody"></p>
+    <div class="warn" id="rWarn" hidden></div>
+
+    <a class="btn" id="rLink" href="cards.html">看这张卡</a>
+
+    <hr>
+    <p class="strong">挑一张，做两周，别换。</p>
+    <p>两周后回到这张：如果“最疼的那一处”变了，说明上一张起作用了。</p>
+    <hr>
+
+    <p class="note">别拿这张卡给孩子看、给老人填。它只帮你认清自己这一侧的处境，然后选一个最小的动作。</p>
+    <p class="note">导航不准是正常的。选的那张不对路，做两天会自己露馅——到时候别硬撑，回来重挑。</p>
+
+    <button class="btn ghost" onclick="go('list')">换一句，重挑</button>
+
+    <p class="sign">
+      <a href="cards.html">十张纸</a>　·　<a href="faq.html#wechat">加微信</a>
+    </p>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 结果表：改文案只改这里 ---------- */
+  var R = [
+    { cards: "AI-04 → AI-05", name: "四问一图 → 五型判定表",
+      body: "先画形状，再判型。别跳过第一步。" },
+
+    { cards: "AI-09 → AI-03", name: "哪些该分，哪些该让 → 这本账，我算的是哪一笔",
+      body: "先分栏，再对账。你们吵的常常不是同一件事。" },
+
+    { cards: "AI-06", name: "这条约定，作不作数",
+      body: "抄一条，勾四格。缺第二关，它不是约定，是愿望。" },
+
+    { cards: "AI-07", name: "方法失灵，卡在哪一格",
+      body: "后果格、价格格、兑换格。先修第一格。" },
+
+    { cards: "AI-04 第 ③ 问", name: "四问一图 · 能扛多大",
+      body: "上一次闹，最后守住了还是让了？让了之后更难了吗？" },
+
+    { cards: "AI-05 → AI-08", name: "五型判定表·第 0 步 → 说错一句话最坏会怎样",
+      body: "先看第 0 步：家里有没有人拿命当筹码。这一格没有，再用降压卡。",
+      warn: "如果家里出现过“我不活了”“我走了”这样的话，这一格先别看卡。先回第五章。" },
+
+    { cards: "AI-08", name: "说错一句话，最坏会怎样",
+      body: "他不敢说真话，是因为说了太贵。" },
+
+    { cards: "AI-05 的 S3", name: "五型判定表·生存约束",
+      body: "缺的不是方法，是余量。先减掉一件非必要的事。" },
+
+    { cards: "AI-05 的 S2a", name: "五型判定表·跨代兜底",
+      body: "先关口子，别急着立规矩。" },
+
+    { cards: "AI-02", name: "我打算管到哪一年",
+      body: "钱、照料、决定权，三个年份。写不出来很正常。" },
+
+    { cards: "AI-10", name: "我家的章程",
+      body: "一张纸，六格六条。签“我负责第几条”，不签“我同意全部”。" }
+  ];
+
+  /* ---------- 切屏 ---------- */
+  window.go = function (id) {
+    var all = document.querySelectorAll(".screen");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add("on");
+    window.scrollTo(0, 0);
+  };
+
+  /* ---------- 三道闸门 ---------- */
+  var G = { 1: null, 2: null, 3: null };
+
+  var gates = document.querySelectorAll(".gate");
+  Array.prototype.forEach.call(gates, function (row) {
+    var k = row.getAttribute("data-k");
+    var btns = row.querySelectorAll(".seg button");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        G[k] = b.getAttribute("data-v") === "1";
+        Array.prototype.forEach.call(btns, function (x) {
+          x.classList.toggle("sel", x === b);
+        });
+        refresh();
+      });
+    });
+  });
+
+  function refresh() {
+    var done = G[1] !== null && G[2] !== null && G[3] !== null;
+    var btn = document.getElementById("gateNext");
+    btn.disabled = !done;
+    btn.classList.toggle("off", !done);
+    btn.textContent = done ? "往下走" : "三道都答完，才往下走";
+  }
+
+  document.getElementById("gateNext").addEventListener("click", function () {
+    if (G[1] || G[2]) { go("s1"); return; }
+    if (G[3]) { go("s2c"); return; }
+    go("list");
+  });
+
+  /* ---------- 十一句话 ---------- */
+  var list = document.getElementById("qlist");
+  list.addEventListener("click", function (e) {
+    var li = e.target.closest ? e.target.closest("li[data-i]") : null;
+    if (!li) return;
+    showResult(parseInt(li.getAttribute("data-i"), 10));
+  });
+
+  function showResult(i) {
+    var r = R[i];
+    if (!r) return;
+    document.getElementById("rCards").textContent = r.cards;
+    document.getElementById("rName").textContent = r.name;
+    document.getElementById("rBody").textContent = r.body;
+
+    var first = (r.cards.match(/AI-\d{2}/) || ["AI-01"])[0];
+    document.getElementById("rLink").href = "cards/" + first.toLowerCase() + ".html";
+
+    var w = document.getElementById("rWarn");
+    if (r.warn) {
+      w.textContent = r.warn;
+      w.hidden = false;
+    } else {
+      w.textContent = "";
+      w.hidden = true;
+    }
+    go("result");
+  }
+})();
+</script>
+</body>
+</html>
