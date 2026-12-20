@@ -1,4 +1,4 @@
-# 家庭博弈学 · 十张工具卡
+# AI 时代的家庭博弈：开始松绑 · 十张工具卡
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-8C4A3F.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
