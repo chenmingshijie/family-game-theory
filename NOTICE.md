@@ -43,8 +43,10 @@
 
 ## 联系
 
-微信公众号：**宸铭视界**
+商业授权与机构采购：**hi@edupulse.cc**
 机构采购、师资培训、量表施测等商业使用，请先来信说明用途，再谈条件。
+
+内容更新与家长常见问题：微信公众号「宸铭视界」。
 
 口径只有一句：**个人作品，非商业授权；机构使用另行授权。**
 白话版写在 [它为什么免费](https://chenmingshijie.github.io/family-game-theory/docs/why-free.html)，法律文本见 [LICENSE](LICENSE)。
